@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f2">
+  <meta name="description" content="Shop Lola Clothing for beautiful everyday fashion, shoes and accessories. Order directly on WhatsApp.">
+  <title>Lola Clothing</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #183fbd;
+      --blue-dark: #102b86;
+      --green: #27734a;
+      --green-light: #e8f2e9;
+      --ink: #17231b;
+      --muted: #788078;
+      --paper: #f5f8f2;
+      --white: #fff;
+      --line: #e9eee7;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #6b8cff; outline-offset: 3px; }
+
+    .announcement { padding: 9px 16px; background: var(--blue); color: white; text-align: center; font-size: 11px; letter-spacing: .55px; }
+    .announcement a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(23,35,27,.07); }
+    .nav { width: min(1190px, calc(100% - 48px)); min-height: 74px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 17px; font-weight: 700; letter-spacing: -.7px; }
+    .logo-mark { position: relative; display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: linear-gradient(145deg, #67bd8d, #18764b 58%, #0c422e); box-shadow: inset 2px 2px 4px rgba(255,255,255,.48), inset -3px -4px 7px rgba(0,0,0,.24), 0 3px 0 #174b33, 0 7px 12px rgba(24,78,49,.24); color: white; font: 700 19px var(--serif); text-shadow: 0 2px 2px rgba(0,0,0,.3); transform-style: preserve-3d; animation: logo-mark-float 4s ease-in-out infinite; }
+    .logo-mark:after { position: absolute; inset: 4px; border: 1px solid rgba(255,255,255,.42); border-radius: 50%; content: ""; transform: translateZ(4px); }
+    @keyframes logo-mark-float { 0%,100% { transform: perspective(280px) rotateY(-12deg) rotateX(7deg) translateY(0); } 50% { transform: perspective(280px) rotateY(12deg) rotateX(-4deg) translateY(-2px); } }
+    @media (prefers-reduced-motion: reduce) { .logo-mark { animation: none; } }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #59635b; font-size: 12px; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 11px; }
+    .search-wrap { position: relative; }
+    .search-wrap:before { content: "⌕"; position: absolute; top: 7px; left: 12px; font-size: 19px; color: #79837b; }
+    .search { width: 176px; padding: 10px 12px 10px 34px; border: 1px solid var(--line); border-radius: 30px; background: #f9fbf8; font-size: 11px; }
+    .bag-link { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; font-size: 16px; transition: .2s ease; }
+    .bag-link:hover { transform: translateY(-2px); border-color: var(--green); }
+
+    .hero { width: min(1190px, calc(100% - 48px)); margin: 26px auto 0; min-height: 466px; display: grid; grid-template-columns: 1.03fr .97fr; overflow: hidden; border-radius: 18px; background: #e8eee6; }
+    .hero-copy { position: relative; z-index: 1; align-self: center; padding: 55px 0 55px 9%; }
+    .eyebrow { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .hero h1 { max-width: 520px; margin: 16px 0; font: 600 clamp(45px, 6vw, 75px)/.99 var(--serif); letter-spacing: -3px; }
+    .hero h1 span { color: var(--blue); font-style: italic; }
+    .hero-copy > p { max-width: 390px; margin: 0; color: #69756b; font-size: 13px; line-height: 1.85; }
+    .hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 25px; }
+    .button { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 8px; padding: 0 20px; border: 0; border-radius: 30px; background: var(--blue); color: white; font-size: 11px; font-weight: 700; transition: transform .2s, background .2s, box-shadow .2s; cursor: pointer; }
+    .button:hover { transform: translateY(-2px); background: var(--blue-dark); box-shadow: 0 9px 22px rgba(24,63,189,.2); }
+    .hero-secondary { color: #46534a; font-size: 11px; font-weight: 700; }
+    .hero-secondary:hover { color: var(--blue); }
+    .hero-visual { position: relative; min-height: 390px; overflow: hidden; perspective: 900px; background: #d7e3d6; }
+    .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; filter: saturate(.8); }
+    .hero-visual:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232,238,230,.32), transparent 35%), linear-gradient(0deg, rgba(15,35,25,.22), transparent 55%); pointer-events: none; }
+    .video-badge { position: absolute; z-index: 2; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 8px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.38); border-radius: 30px; background: rgba(255,255,255,.82); color: #294631; font-size: 10px; font-weight: 700; backdrop-filter: blur(10px); }
+    .video-dot { width: 7px; height: 7px; border-radius: 50%; background: #45a96e; box-shadow: 0 0 0 4px rgba(69,169,110,.15); }
+    .floating-note { position: absolute; z-index: 2; top: 27px; right: 22px; padding: 11px 15px; border-radius: 12px; background: rgba(255,255,255,.88); box-shadow: 0 12px 30px rgba(31,53,35,.12); font-size: 10px; animation: note-float 4s ease-in-out infinite; }
+    .floating-note strong { display: block; margin-bottom: 3px; color: var(--green); font-size: 12px; }
+    @keyframes note-float { 0%,100% { transform: translateY(0) rotate(1deg); } 50% { transform: translateY(-8px) rotate(-1deg); } }
+    .benefits { width: min(1110px, calc(100% - 48px)); margin: auto; padding: 24px 10px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-bottom: 1px solid #e6ece4; }
+    .benefit { display: flex; justify-content: center; align-items: center; gap: 10px; color: #606b62; font-size: 10px; }
+    .benefit-icon { color: var(--green); font-size: 16px; }
+
+    .catalogue { width: min(1190px, calc(100% - 48px)); margin: auto; padding: 61px 0 76px; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 22px; }
+    .section-top .eyebrow { font-size: 9px; }
+    .section-top h2 { margin: 8px 0 0; font: 600 clamp(30px, 4vw, 43px)/1.1 var(--serif); letter-spacing: -1px; }
+    .section-top h2 span { color: var(--green); font-style: italic; }
+    .sort-select { min-width: 150px; padding: 10px 13px; border: 1px solid #e4eae2; border-radius: 30px; background: white; color: #5e695f; font-size: 10px; }
+    .categories { display: flex; gap: 8px; padding: 0 0 20px; overflow-x: auto; scrollbar-width: none; }
+    .categories::-webkit-scrollbar { display: none; }
+    .category { flex: 0 0 auto; padding: 9px 15px; border: 1px solid #e4eae2; border-radius: 25px; background: rgba(255,255,255,.64); color: #626c64; font-size: 10px; cursor: pointer; transition: .2s; }
+    .category:hover, .category.active { border-color: var(--green); background: var(--green); color: white; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px; }
+    .catalogue-note { margin: 0 0 16px; padding: 12px 15px; border: 1px solid #dce8da; border-radius: 9px; background: #edf5ec; color: #47634d; font-size: 10px; line-height: 1.7; }
+    .catalogue-status { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 13px; color: #79837b; font-size: 10px; }
+    .load-more-wrap { display: flex; justify-content: center; padding-top: 25px; }
+    .load-more { min-width: 180px; border: 1px solid #dce5dc; background: white; color: var(--green); }
+    .load-more:hover { border-color: var(--green); background: var(--green); color: white; }
+    .product-card { min-width: 0; overflow: hidden; border: 1px solid #e9eee7; border-radius: 13px; background: white; transition: transform .28s, box-shadow .28s; animation: card-in .55s both; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 17px 38px rgba(33,62,38,.11); }
+    @keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .product-image-wrap { position: relative; overflow: hidden; aspect-ratio: 4 / 4.65; background: #eef1ec; }
+    .product-image { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+    .product-card:hover .product-image { transform: scale(1.055); }
+    .tag { position: absolute; top: 11px; left: 11px; padding: 6px 9px; border-radius: 20px; background: rgba(255,255,255,.92); color: var(--green); font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+    .quick-order { position: absolute; right: 10px; bottom: 10px; left: 10px; padding: 11px; border: 0; border-radius: 7px; background: rgba(255,255,255,.93); color: #1d3826; font-size: 10px; font-weight: 700; opacity: 0; transform: translateY(8px); transition: .22s; cursor: pointer; }
+    .product-card:hover .quick-order, .quick-order:focus-visible { opacity: 1; transform: translateY(0); }
+    .product-info { padding: 13px 13px 14px; }
+    .product-category { color: #839087; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; }
+    .product-name { margin: 5px 0 8px; overflow: hidden; color: #233127; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .price { color: var(--blue); font-size: 13px; font-weight: 700; }
+    .old-price { margin-left: 5px; color: #a4ada5; font-size: 9px; text-decoration: line-through; font-weight: 400; }
+    .stock { color: #718075; font-size: 8px; }
+    .product-options { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin: 11px 0; }
+    .size-select { min-width: 0; max-width: 100%; padding: 7px 8px; border: 1px solid #e9eee7; border-radius: 6px; background: #fcfdfb; color: #59645b; font-size: 9px; }
+    .swatches { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding: 3px 2px 5px; scrollbar-width: thin; }
+    .swatch { flex: 0 0 auto; width: 16px; height: 16px; padding: 0; border: 1px solid rgba(0,0,0,.18); border-radius: 50%; cursor: pointer; }
+    .swatch.selected { outline: 2px solid var(--green); outline-offset: 2px; }
+    .product-brand { overflow: hidden; color: #777f78; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+    .brand-tools { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; }
+    .brand-tools label { display: flex; align-items: center; gap: 7px; color: #657067; font-size: 10px; white-space: nowrap; }
+    .brand-select { max-width: min(57vw, 270px); padding: 9px 13px; border: 1px solid #e4eae2; border-radius: 25px; background: white; color: #49534b; font-size: 10px; }
+    .page-size-note { color: #79837b; font-size: 9px; }
+    .order-button { width: 100%; min-height: 36px; border: 0; border-radius: 7px; background: var(--green-light); color: #28643f; font-size: 10px; font-weight: 700; cursor: pointer; transition: .2s; }
+    .order-button:hover { background: var(--green); color: white; }
+    .empty-state { display: none; padding: 50px 20px; text-align: center; color: var(--muted); font-size: 13px; }
+    .empty-state strong { display: block; margin-bottom: 7px; color: var(--ink); font: 600 24px var(--serif); }
+    .empty-state .button { margin-top: 16px; }
+
+    .story { position: relative; overflow: hidden; background: #173d2b; color: white; }
+    .story:before, .story:after { content: ""; position: absolute; width: 350px; height: 350px; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; }
+    .story:before { top: -245px; left: -60px; box-shadow: 0 0 0 30px rgba(255,255,255,.025), 0 0 0 60px rgba(255,255,255,.025); }
+    .story:after { right: -170px; bottom: -240px; box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 70px rgba(255,255,255,.025); }
+    .story-inner { position: relative; z-index: 1; width: min(980px, calc(100% - 48px)); margin: auto; padding: 43px 0; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .story .eyebrow { color: #bde2bd; font-size: 9px; }
+    .story h2 { margin: 8px 0; font: 600 clamp(25px, 4vw, 37px)/1.15 var(--serif); }
+    .story p { max-width: 490px; margin: 0; color: #d0dfd1; font-size: 11px; line-height: 1.8; }
+    .story .button { flex: 0 0 auto; background: white; color: #204c32; }
+    .story .button:hover { background: #e8f2e9; }
+    footer { background: white; }
+    .footer-inner { width: min(1190px, calc(100% - 48px)); margin: auto; padding: 25px 0; display: flex; justify-content: space-between; align-items: center; gap: 15px; color: #7e887f; font-size: 9px; }
+    .footer-social { color: var(--green); font-weight: 700; }
+
+    @media (max-width: 950px) {
+      .nav-links { gap: 15px; }
+      .search { width: 140px; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero-copy { padding-left: 7%; }
+    }
+    @media (max-width: 680px) {
+      .announcement { font-size: 9px; }
+      .nav { width: calc(100% - 30px); min-height: 64px; gap: 10px; }
+      .logo { gap: 7px; font-size: 14px; }
+      .logo-mark { width: 31px; height: 31px; }
+      .nav-links { display: none; }
+      .search { width: min(37vw, 150px); padding-top: 9px; padding-bottom: 9px; }
+      .bag-link { width: 34px; height: 34px; }
+      .hero { width: calc(100% - 24px); margin-top: 12px; grid-template-columns: 1fr; border-radius: 13px; }
+      .hero-copy { padding: 32px 25px 26px; }
+      .hero h1 { max-width: 390px; font-size: clamp(44px, 12vw, 65px); }
+      .hero-copy > p { max-width: 400px; font-size: 12px; }
+      .hero-visual { min-height: 270px; }
+      .hero-video { object-position: center 34%; }
+      .floating-note { top: 16px; right: 14px; }
+      .benefits { width: calc(100% - 28px); padding: 17px 0; gap: 4px; }
+      .benefit { flex-direction: column; gap: 4px; text-align: center; font-size: 8px; }
+      .catalogue { width: calc(100% - 28px); padding: 43px 0 52px; }
+      .section-top { align-items: center; margin-bottom: 18px; }
+      .section-top h2 { font-size: 31px; }
+      .sort-select { min-width: auto; max-width: 128px; padding: 9px 10px; font-size: 9px; }
+      .categories { margin-right: -14px; padding-bottom: 16px; }
+      .category { padding: 8px 12px; font-size: 9px; }
+      .brand-tools { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .brand-select { max-width: 100%; }
+      .catalogue-note { padding: 10px 12px; font-size: 9px; }
+      .catalogue-status { align-items: start; flex-direction: column; gap: 4px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+      .product-info { padding: 10px 9px 11px; }
+      .product-name { font-size: 11px; }
+      .price { font-size: 12px; }
+      .stock { font-size: 7px; }
+      .product-options { margin: 9px 0; }
+      .size-select { padding: 6px 5px; font-size: 8px; }
+      .swatch { width: 11px; height: 11px; }
+      .order-button { min-height: 34px; font-size: 9px; }
+      .quick-order { display: none; }
+      .story-inner { width: calc(100% - 34px); padding: 34px 0; align-items: start; flex-direction: column; gap: 16px; }
+      .story h2 { font-size: 29px; }
+      .footer-inner { width: calc(100% - 30px); flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Fresh fits, beautiful prices. &nbsp; <a href="https://wa.me/2348033831699" target="_blank" rel="noopener noreferrer">WhatsApp us to order: 0803 383 1699</a></div>
+  <header class="header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="#" aria-label="Lola Clothing home"><span class="logo-mark" aria-hidden="true">L</span><span>Lola Clothing</span></a>
+      <div class="nav-links"><a href="#shop">Shop all</a><a href="#shop" data-nav-category="Clothing">Clothing</a><a href="#shop" data-nav-category="Shoes">Shoes</a><a href="#about">Our story</a></div>
+      <div class="nav-actions">
+        <label class="search-wrap"><span hidden>Search products</span><input id="search" class="search" type="search" placeholder="Find clothes, shoes..." autocomplete="off"></label>
+        <a class="bag-link" href="#shop" aria-label="Browse collection">⌕</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">Nigerian style. Good energy.</div>
+        <h1 id="hero-title">A little more <span>you.</span></h1>
+        <p>From Ankara and Kampala prints to everyday outfits, shoes and accessories. Find the pieces that feel like you.</p>
+        <div class="hero-actions"><a class="button" href="#shop">Shop the collection <span aria-hidden="true">→</span></a><a class="hero-secondary" href="https://wa.me/2348033831699" target="_blank" rel="noopener noreferrer">Chat with Lola ↗</a></div>
+      </div>
+      <div class="hero-visual">
+        <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1200&q=85" aria-label="Fashion video featuring a model showcasing clothing">
+          <source src="https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="floating-note"><strong>Made for your moment</strong>Style that goes everywhere</div>
+        <div class="video-badge"><span class="video-dot"></span> A new season in motion</div>
+      </div>
+    </section>
+
+    <div class="benefits" aria-label="Shopping benefits">
+      <div class="benefit"><span class="benefit-icon">✳</span> Styles for every day</div>
+      <div class="benefit"><span class="benefit-icon">♡</span> Carefully picked for you</div>
+      <div class="benefit"><span class="benefit-icon">↗</span> Easy WhatsApp ordering</div>
+    </div>
+
+    <section class="catalogue" id="shop" aria-labelledby="shop-title">
+      <div class="section-top">
+        <div><div class="eyebrow">The Lola edit</div><h2 id="shop-title">Find your <span>favourite.</span></h2></div>
+        <label><span hidden>Sort products</span><select id="sort" class="sort-select"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></label>
+      </div>
+        <p class="catalogue-note"><strong>Sample catalogue:</strong> Browse generated style combinations, not verified products or 50,000 unique photographs. Stock photos and models are illustrative, not confirmed Nigerian campaign images. Brand names below are customer requests only—not verified stock, sponsorship or authenticity. Confirm the real item, brand authenticity, price and availability with Lola before ordering.</p>
+      <div class="categories" id="categories" aria-label="Filter products by category"></div>
+      <div class="brand-tools">
+        <label for="brand-filter">Brand preference
+          <select id="brand-filter" class="brand-select"><option value="All">All brands and labels</option></select>
+        </label>
+        <span class="page-size-note">Brand is a preference to ask Lola about; the sample listing does not verify branded stock.</span>
+      </div>
+        <div class="catalogue-status"><span id="results-count" aria-live="polite"></span><span>Search all sample listings using any item, fabric, colour or category.</span></div>
+        <div class="empty-state" id="empty-state"><strong>No exact matches.</strong>Here are sample clothing styles to browse. Change your search or filters, or <button class="button" id="clear-filters" type="button">clear all filters</button>.</div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <div class="load-more-wrap"><button class="button load-more" id="load-more" type="button">Load more items</button></div>
+    </section>
+
+    <section class="story" id="about">
+      <div class="story-inner">
+        <div><div class="eyebrow">Your style, your way</div><h2>Found something you love?</h2><p>Tell us the item, your size and favourite colour. Lola will help you place your order and answer any questions.</p></div>
+        <a class="button" href="https://wa.me/2348033831699?text=Hi%20Lola%20Clothing!%20I%27d%20love%20some%20help%20with%20an%20order." target="_blank" rel="noopener noreferrer">Message Lola on WhatsApp ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><a class="logo" href="#" aria-label="Lola Clothing home"><span class="logo-mark" aria-hidden="true">L</span><span>Lola Clothing</span></a><span>Good clothes. Good energy. © <span id="year"></span> Lola Clothing.</span><a class="footer-social" href="https://wa.me/2348033831699" target="_blank" rel="noopener noreferrer">WhatsApp: 0803 383 1699 ↗</a></div></footer>
+
+  <script>
+    const whatsappNumber = "2348033831699";
+    const products = [
+      { name: "Everyday Classic Shirt", category: "Shirts", price: 18500, oldPrice: 22000, sizes: ["S", "M", "L", "XL"], colors: ["#e8e4d8", "#52664c", "#253d5b"], colorNames: ["Cream", "Olive", "Navy"], image: "photo-1598033129183-c4f50c736f10", tag: "Best seller" },
+      { name: "Easy Day T-Shirt", category: "T-Shirts", price: 9500, oldPrice: 12000, sizes: ["S", "M", "L", "XL", "XXL"], colors: ["#f3eee6", "#687b55", "#354667"], colorNames: ["White", "Sage", "Blue"], image: "photo-1521572163474-6864f9cf17ab", tag: "Everyday" },
+      { name: "Relaxed Cargo Pants", category: "Trousers", price: 24500, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#828265", "#c5b9a2", "#343a31"], colorNames: ["Olive", "Khaki", "Black"], image: "photo-1517438476312-10d79c077509", tag: "New in" },
+      { name: "Soft Ribbed Top", category: "Tops", price: 12500, oldPrice: null, sizes: ["S", "M", "L"], colors: ["#c59183", "#efe4d4", "#30465e"], colorNames: ["Rose", "Cream", "Navy"], image: "photo-1551163943-3f6a855d1153", tag: "" },
+      { name: "Tailored Suit Trousers", category: "Trousers", price: 32000, oldPrice: 36000, sizes: ["30", "32", "34", "36", "38"], colors: ["#252c32", "#303c52", "#b8aa96"], colorNames: ["Charcoal", "Navy", "Stone"], image: "photo-1594938298603-c8148c4dae35", tag: "Smart pick" },
+      { name: "Weekend Chinos", category: "Trousers", price: 22500, oldPrice: null, sizes: ["30", "32", "34", "36", "38"], colors: ["#c6b79c", "#64704e", "#304463"], colorNames: ["Stone", "Olive", "Navy"], image: "photo-1473966968600-fa801b869a1a", tag: "" },
+      { name: "Ankara Statement Set", category: "Traditional", price: 38000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#e7a63b", "#265a56", "#b74536"], colorNames: ["Gold mix", "Green mix", "Red mix"], image: "photo-1617627143750-d86bc21e42bb", tag: "Stand out" },
+      { name: "Kampala Print Shirt", category: "Traditional", price: 21000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#b96143", "#334f54", "#d0a543"], colorNames: ["Rust", "Teal", "Ochre"], image: "photo-1602810318383-e386cc2a3ccf", tag: "" },
+      { name: "The Clean-Cut Suit", category: "Suits", price: 95000, oldPrice: 110000, sizes: ["S", "M", "L", "XL"], colors: ["#26333b", "#374460", "#706d64"], colorNames: ["Charcoal", "Navy", "Taupe"], image: "photo-1593030761757-71fae45fa0e7", tag: "Occasion wear" },
+      { name: "Straight-Leg Jeans", category: "Jeans", price: 28500, oldPrice: null, sizes: ["28", "30", "32", "34", "36"], colors: ["#455b76", "#26394e", "#8c9291"], colorNames: ["Washed blue", "Dark blue", "Grey"], image: "photo-1542272604-787c3835535d", tag: "A classic" },
+      { name: "Everyday Slides", category: "Shoes", price: 14500, oldPrice: null, sizes: ["38", "39", "40", "41", "42", "43"], colors: ["#ccb897", "#252c28", "#f0ece4"], colorNames: ["Tan", "Black", "Cream"], image: "photo-1562273138-f46be4ebdf33", tag: "" },
+      { name: "City Walk Sneakers", category: "Shoes", price: 38000, oldPrice: 42000, sizes: ["38", "39", "40", "41", "42", "43", "44"], colors: ["#f0eee7", "#303b4e", "#d1bda0"], colorNames: ["White", "Navy", "Sand"], image: "photo-1542291026-7eec264c27ff", tag: "Customer fave" },
+      { name: "Air One Classics", category: "Shoes", price: 68000, oldPrice: null, sizes: ["38", "39", "40", "41", "42", "43", "44"], colors: ["#f1efe9", "#343a44"], colorNames: ["White", "Black"], image: "photo-1600185365483-26d7a4cc7519", tag: "Street ready" },
+      { name: "Jordan High Tops", category: "Shoes", price: 82000, oldPrice: null, sizes: ["39", "40", "41", "42", "43", "44"], colors: ["#8b302f", "#242a34", "#e7e1d4"], colorNames: ["Burgundy", "Black", "White"], image: "photo-1552346154-21d32810aba3", tag: "Statement" },
+      { name: "Lace-Up Leather Boots", category: "Shoes", price: 52000, oldPrice: null, sizes: ["39", "40", "41", "42", "43", "44"], colors: ["#473a30", "#222522"], colorNames: ["Brown", "Black"], image: "photo-1542291026-7eec264c27ff", tag: "Made to move" },
+      { name: "Formal Leather Oxford Shoes", category: "Shoes", price: 32000, oldPrice: null, sizes: ["39", "40", "41", "42", "43", "44", "45"], colors: ["#473a30", "#222522"], colorNames: ["Brown", "Black"], image: "photo-1531310197839-ccf54634509e", tag: "Formal" },
+      { name: "Corporate Leather Derby Shoes", category: "Shoes", price: 30000, oldPrice: null, sizes: ["39", "40", "41", "42", "43", "44", "45"], colors: ["#473a30", "#222522"], colorNames: ["Brown", "Black"], image: "photo-1531310197839-ccf54634509e", tag: "Workwear" },
+      { name: "Classic Leather Loafers", category: "Shoes", price: 28500, oldPrice: null, sizes: ["39", "40", "41", "42", "43", "44", "45"], colors: ["#473a30", "#222522", "#c5b9a2"], colorNames: ["Brown", "Black", "Tan"], image: "photo-1531310197839-ccf54634509e", tag: "Smart casual" },
+      { name: "Men's Black Leather Loafers", category: "Shoes", price: 28000, oldPrice: null, sizes: ["39", "40", "41", "42", "43", "44", "45"], colors: ["#222522"], colorNames: ["Black"], fixedColour: "Black", image: "photo-1531310197839-ccf54634509e", tag: "Men" },
+      { name: "Women's Black Leather Loafers", category: "Shoes", price: 26000, oldPrice: null, sizes: ["36", "37", "38", "39", "40", "41", "42"], colors: ["#222522"], colorNames: ["Black"], fixedColour: "Black", image: "photo-1531310197839-ccf54634509e", tag: "Women" },
+      { name: "Boyfriend's Casual Sneakers", category: "Shoes", price: 24000, oldPrice: null, sizes: ["39", "40", "41", "42", "43", "44", "45"], colors: ["#f1efe9", "#343a44", "#354667"], colorNames: ["White", "Black", "Navy"], image: "photo-1460353581641-37baddab0fa2", tag: "Couple style" },
+      { name: "Girlfriend's Everyday Sneakers", category: "Shoes", price: 23000, oldPrice: null, sizes: ["36", "37", "38", "39", "40", "41", "42"], colors: ["#f1efe9", "#dfa8ab", "#343a44"], colorNames: ["White", "Pink", "Black"], image: "photo-1525966222134-fcfa99b8ae77", tag: "Couple style" },
+      { name: "Matching Couple Sneakers", category: "Shoes", price: 45000, oldPrice: null, sizes: ["Ask on WhatsApp"], colors: ["#f1efe9", "#343a44", "#354667"], colorNames: ["White", "Black", "Navy"], image: "photo-1542291026-7eec264c27ff", tag: "Matching pair" }
+    ];
+
+    products.push(
+      { name: "Everyday Crop Top", category: "Crop Tops", price: 7500, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL"], colors: ["#f1efe9", "#343a44", "#dfa8ab"], colorNames: ["Cream", "Black", "Pink"], image: "photo-1551163943-3f6a855d1153", tag: "" },
+      { name: "Long-Sleeve Ribbed Crop Top", category: "Crop Tops", price: 9500, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL"], colors: ["#f1efe9", "#343a44", "#536d4b"], colorNames: ["Cream", "Black", "Green"], image: "photo-1485230895905-ec40ba36b9bc", tag: "" },
+      { name: "Halter-Neck Crop Top", category: "Crop Tops", price: 9000, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL"], colors: ["#f1efe9", "#343a44", "#dfa8ab"], colorNames: ["Cream", "Black", "Pink"], image: "photo-1503342217505-b0a15ec3261c", tag: "" },
+      { name: "Off-Shoulder Crop Top", category: "Crop Tops", price: 10500, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL"], colors: ["#f1efe9", "#343a44", "#536d4b"], colorNames: ["Cream", "Black", "Green"], image: "photo-1551163943-3f6a855d1153", tag: "" },
+      { name: "Sleeveless Ribbed Crop Top", category: "Crop Tops", price: 8000, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL"], colors: ["#f1efe9", "#343a44", "#dfa8ab"], colorNames: ["Cream", "Black", "Pink"], image: "photo-1485230895905-ec40ba36b9bc", tag: "" },
+      { name: "Ankara Print Crop Top", category: "Crop Tops", price: 12000, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL"], colors: ["#e7a63b", "#265a56", "#b74536"], colorNames: ["Gold print", "Green print", "Red print"], image: "photo-1529139574466-a303027c1d8b", tag: "", searchTerms: "african print wax print" },
+      { name: "Daily Face Cream", category: "Skincare", price: 7500, oldPrice: null, sizes: ["50 ml", "100 ml", "200 ml"], colors: ["#f1efe9", "#dfa8ab", "#e7a63b"], colorNames: ["Cream", "Pink", "Amber"], image: "photo-1608248543803-ba4f8c70ae0b", tag: "", optionLabel: "Pack size" },
+      { name: "Gentle Facial Cleanser", category: "Skincare", price: 6500, oldPrice: null, sizes: ["100 ml", "150 ml", "250 ml"], colors: ["#f1efe9", "#a9c8dc", "#54704e"], colorNames: ["White", "Blue", "Green"], image: "photo-1556229010-6c3f2c9ca5f8", tag: "", optionLabel: "Pack size" },
+      { name: "Everyday Body Lotion", category: "Skincare", price: 8500, oldPrice: null, sizes: ["200 ml", "400 ml", "750 ml"], colors: ["#f1efe9", "#dfa8ab", "#e7a63b"], colorNames: ["White", "Pink", "Amber"], image: "photo-1601049541289-9b1b7bbbfe19", tag: "", optionLabel: "Pack size" },
+      { name: "Face Serum", category: "Skincare", price: 9000, oldPrice: null, sizes: ["30 ml", "50 ml"], colors: ["#f1efe9", "#e7a63b", "#a9c8dc"], colorNames: ["Clear", "Amber", "Blue"], image: "photo-1570172619644-dfd03ed5d881", tag: "", optionLabel: "Pack size" },
+      { name: "Everyday Fragrance", category: "Perfumes", price: 15000, oldPrice: null, sizes: ["30 ml", "50 ml", "100 ml"], colors: ["#e7a63b", "#f1efe9", "#54704e"], colorNames: ["Amber", "Clear", "Green"], image: "photo-1594035910387-fea47794261f", tag: "", optionLabel: "Bottle size" },
+      { name: "Soft Floral Perfume", category: "Perfumes", price: 18000, oldPrice: null, sizes: ["30 ml", "50 ml", "100 ml"], colors: ["#dfa8ab", "#e7a63b", "#f1efe9"], colorNames: ["Rose", "Amber", "Clear"], image: "photo-1541643600914-78b084683601", tag: "", optionLabel: "Bottle size" },
+      { name: "Classic Hoop Earrings", category: "Earrings", price: 5000, oldPrice: null, sizes: ["Small", "Medium", "Large"], colors: ["#d0ad60", "#c7c7c7", "#343a44"], colorNames: ["Gold tone", "Silver tone", "Black"], image: "photo-1535632066927-ab7c9ab60908", tag: "", optionLabel: "Earring size" },
+      { name: "Everyday Stud Earrings", category: "Earrings", price: 4000, oldPrice: null, sizes: ["Small", "Medium"], colors: ["#d0ad60", "#c7c7c7", "#f1efe9"], colorNames: ["Gold tone", "Silver tone", "Pearl"], image: "photo-1611652022419-a9419f74343d", tag: "", optionLabel: "Earring size" },
+      { name: "Simple Layering Jewellery Set", category: "Jewellery", price: 9500, oldPrice: null, sizes: ["One size"], colors: ["#d0ad60", "#c7c7c7", "#343a44"], colorNames: ["Gold tone", "Silver tone", "Black"], image: "photo-1611591437281-460bfbe1220a", tag: "" },
+      { name: "Everyday Wristwatch", category: "Wristwatches", price: 18000, oldPrice: null, sizes: ["Small", "Medium", "Large"], colors: ["#343a44", "#d0ad60", "#c7c7c7"], colorNames: ["Black", "Gold tone", "Silver tone"], image: "photo-1524592094714-0f0654e20314", tag: "", optionLabel: "Band size" },
+      { name: "Classic Leather-Strap Watch", category: "Wristwatches", price: 22000, oldPrice: null, sizes: ["Small", "Medium", "Large"], colors: ["#755744", "#343a44", "#d0ad60"], colorNames: ["Brown", "Black", "Gold tone"], image: "photo-1523275335684-37898b6baf30", tag: "", optionLabel: "Band size" },
+      { name: "Everyday Lip Gloss", category: "Lip Gloss", price: 3500, oldPrice: null, sizes: ["Clear", "Rose", "Nude", "Berry"], colors: ["#f1efe9", "#dfa8ab", "#a7443c", "#755744"], colorNames: ["Clear", "Rose", "Berry", "Nude"], image: "photo-1586495777744-4413f21062fa", tag: "", optionLabel: "Shade" },
+      { name: "Shimmer Lip Gloss", category: "Lip Gloss", price: 4000, oldPrice: null, sizes: ["Clear shimmer", "Rose shimmer", "Gold shimmer"], colors: ["#f1efe9", "#dfa8ab", "#d0ad60"], colorNames: ["Clear", "Rose", "Gold"], image: "photo-1586495777744-4413f21062fa", tag: "", optionLabel: "Shade" },
+      { name: "Sports-Style Palm Slippers", category: "Shoes", brandPreference: "Nike", price: 8000, oldPrice: null, sizes: ["EU 36", "EU 37", "EU 38", "EU 39", "EU 40", "EU 41", "EU 42", "EU 43", "EU 44", "EU 45", "EU 46", "EU 47"], colors: ["#343a44", "#f1efe9"], colorNames: ["Black", "White"], image: "photo-1562273138-f46be4ebdf33", tag: "Brand request", searchTerms: "nike palm slipper slippers slides sandals" },
+      { name: "Flowing Boubou Gown", category: "Dresses", price: 28000, oldPrice: null, sizes: ["S", "M", "L", "XL", "XXL"], colors: ["#e7a63b", "#265a56", "#b74536"], colorNames: ["Gold print", "Green print", "Red print"], image: "photo-1531123897727-8f129e1688ce", tag: "Traditional", searchTerms: "boobo boubou bubu kaftan gown agbada flowing traditional" },
+      { name: "Pleated Midi Skirt", category: "Skirts", price: 13500, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#252c32", "#c5b9a2", "#a7443c"], colorNames: ["Black", "Stone", "Red"], image: "photo-1531123897727-8f129e1688ce", tag: "" },
+      { name: "Pleated Mini Skirt", category: "Skirts", price: 12500, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL"], colors: ["#252c32", "#c5b9a2", "#a7443c"], colorNames: ["Black", "Stone", "Red"], image: "photo-1490481651871-ab68de25d43d", tag: "", searchTerms: "miniskirt short skirt" },
+      { name: "Denim Mini Skirt", category: "Skirts", price: 14500, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL"], colors: ["#455b76", "#26394e", "#8c9291"], colorNames: ["Washed blue", "Dark blue", "Grey"], image: "photo-1525507119028-ed4c629a60a3", tag: "", searchTerms: "miniskirt short skirt" },
+      { name: "Ankara Print Mini Skirt", category: "Skirts", price: 15500, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL"], colors: ["#e7a63b", "#265a56", "#b74536"], colorNames: ["Gold print", "Green print", "Red print"], image: "photo-1509631179647-0177331693ae", tag: "", searchTerms: "miniskirt short skirt african print" },
+      { name: "A-Line Mini Skirt", category: "Skirts", price: 11000, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL"], colors: ["#252c32", "#c5b9a2", "#536d4b"], colorNames: ["Black", "Stone", "Green"], image: "photo-1483985988355-763728e1935b", tag: "", searchTerms: "miniskirt short skirt" },
+      { name: "Women's After-Dark Bodycon Mini Skirt", category: "Skirts", audience: "adult", price: 15000, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL", "XXL"], colors: ["#252c32", "#a7443c", "#343a44"], colorNames: ["Black", "Red", "Charcoal"], image: "photo-1515886657613-9f3515b0c78f", tag: "Adult style", searchTerms: "sexy adult women ladies party going out bodycon miniskirt short skirt" },
+      { name: "Women's Satin Ruched Mini Skirt", category: "Skirts", audience: "adult", price: 16000, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL", "XXL"], colors: ["#252c32", "#a7443c", "#826c9d"], colorNames: ["Black", "Red", "Purple"], image: "photo-1490481651871-ab68de25d43d", tag: "Adult style", searchTerms: "sexy adult women ladies party going out miniskirt short skirt" },
+      { name: "Women's Faux-Leather Mini Skirt", category: "Skirts", audience: "adult", price: 17500, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL", "XXL"], colors: ["#252c32", "#343a44", "#755744"], colorNames: ["Black", "Charcoal", "Brown"], image: "photo-1525507119028-ed4c629a60a3", tag: "Adult style", searchTerms: "sexy adult women ladies party going out faux leather miniskirt short skirt" },
+      { name: "Women's High-Waisted Party Mini Skirt", category: "Skirts", audience: "adult", price: 14500, oldPrice: null, sizes: ["XS", "S", "M", "L", "XL", "XXL"], colors: ["#252c32", "#a7443c", "#e7a63b"], colorNames: ["Black", "Red", "Gold"], image: "photo-1509631179647-0177331693ae", tag: "Adult style", searchTerms: "sexy adult women ladies party going out miniskirt short skirt" },
+      { name: "Ankara Wrap Skirt", category: "Skirts", price: 16000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#e7a63b", "#265a56", "#b74536"], colorNames: ["Gold print", "Green print", "Red print"], image: "photo-1509631179647-0177331693ae", tag: "" },
+      { name: "Denim Maxi Skirt", category: "Skirts", price: 18000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#455b76", "#26394e", "#8c9291"], colorNames: ["Washed blue", "Dark blue", "Grey"], image: "photo-1515886657613-9f3515b0c78f", tag: "" },
+      { name: "Classic A-Line Skirt", category: "Skirts", price: 12000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#252c32", "#c5b9a2", "#536d4b"], colorNames: ["Black", "Stone", "Green"], image: "photo-1483985988355-763728e1935b", tag: "" },
+      { name: "Linen Summer Skirt", category: "Skirts", price: 14500, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#c5b9a2", "#e7a63b", "#536d4b"], colorNames: ["Natural", "Ochre", "Green"], image: "photo-1525507119028-ed4c629a60a3", tag: "" },
+      { name: "Everyday Cotton Socks", category: "Socks", price: 2500, oldPrice: null, sizes: ["S", "M", "L"], colors: ["#f4f1eb", "#34383c", "#536d4b"], colorNames: ["White", "Black", "Green"], image: "photo-1586350977771-b3b0abd50c82", tag: "" },
+      { name: "Striped Crew Socks", category: "Socks", price: 3000, oldPrice: null, sizes: ["S", "M", "L"], colors: ["#e9e5db", "#35405a", "#aa5145"], colorNames: ["Cream", "Navy", "Red"], image: "photo-1586350977771-b3b0abd50c82", tag: "" },
+      { name: "Ankara Two-Piece Set", category: "Traditional", price: 28000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#e7a63b", "#265a56", "#b74536"], colorNames: ["Gold mix", "Green mix", "Red mix"], image: "photo-1483985988355-763728e1935b", tag: "" },
+      { name: "Canvas Low-Top Sneakers", category: "Shoes", price: 18000, oldPrice: null, sizes: ["38", "39", "40", "41", "42", "43", "44"], colors: ["#f1efe9", "#343a44"], colorNames: ["White", "Black"], image: "photo-1525966222134-fcfa99b8ae77", tag: "" },
+      { name: "Leather Court Sneakers", category: "Shoes", price: 26000, oldPrice: null, sizes: ["38", "39", "40", "41", "42", "43", "44"], colors: ["#f1efe9", "#343a44"], colorNames: ["White", "Black"], image: "photo-1460353581641-37baddab0fa2", tag: "" },
+      { name: "Soft Cotton Ankle Socks", category: "Socks", price: 2000, oldPrice: null, sizes: ["S", "M", "L"], colors: ["#f4f1eb", "#34383c", "#536d4b"], colorNames: ["White", "Black", "Green"], image: "photo-1586350977771-b3b0abd50c82", tag: "" },
+      { name: "Easy Day Dress", category: "Dresses", price: 18000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#f1e5d7", "#537052", "#354667"], colorNames: ["Cream", "Green", "Navy"], image: "photo-1483985988355-763728e1935b", tag: "" },
+      { name: "Everyday Midi Skirt", category: "Skirts", price: 12000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#252c32", "#c5b9a2", "#a7443c"], colorNames: ["Black", "Stone", "Red"], image: "photo-1490481651871-ab68de25d43d", tag: "" },
+      { name: "Light Layer Jacket", category: "Jackets", price: 24000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#252c32", "#536d4b", "#304360"], colorNames: ["Black", "Green", "Navy"], image: "photo-1529139574466-a303027c1d8b", tag: "" },
+      { name: "Soft Fleece Hoodie", category: "Hoodies", price: 16000, oldPrice: null, sizes: ["S", "M", "L", "XL", "XXL"], colors: ["#f1efe9", "#343a44", "#536d4b"], colorNames: ["Cream", "Black", "Green"], image: "photo-1556821840-3a63f95609a7", tag: "" },
+      { name: "Relaxed Fit Shorts", category: "Shorts", price: 9500, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#c5b9a2", "#343a44", "#536d4b"], colorNames: ["Stone", "Black", "Green"], image: "photo-1591195853828-11db59a44f6b", tag: "" },
+      { name: "Stretch Active Leggings", category: "Activewear", price: 13500, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#252c32", "#536d4b", "#354667"], colorNames: ["Black", "Green", "Navy"], image: "photo-1515886657613-9f3515b0c78f", tag: "" },
+      { name: "Smart-Casual Blazer", category: "Blazers", price: 32000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#252c32", "#354667", "#c5b9a2"], colorNames: ["Black", "Navy", "Stone"], image: "photo-1591047139829-d91aecb6caea", tag: "" },
+      { name: "Comfort Walk Sandals", category: "Shoes", price: 10500, oldPrice: null, sizes: ["38", "39", "40", "41", "42", "43"], colors: ["#c5b9a2", "#343a44", "#a7443c"], colorNames: ["Tan", "Black", "Red"], image: "photo-1603487742131-4160ec999306", tag: "" },
+      { name: "Weekend Bucket Hat", category: "Accessories", price: 7500, oldPrice: null, sizes: ["S", "M", "L"], colors: ["#f1efe9", "#343a44", "#536d4b"], colorNames: ["Cream", "Black", "Green"], image: "photo-1521369909029-2afed882baee", tag: "" },
+      { name: "Compact Crossbody Bag", category: "Accessories", price: 18000, oldPrice: null, sizes: ["One size"], colors: ["#755744", "#343a44", "#c5b9a2"], colorNames: ["Brown", "Black", "Tan"], image: "photo-1548036328-c9fa89d128fa", tag: "" },
+      { name: "Relaxed Baggy Jeans", category: "Jeans", price: 19500, oldPrice: null, sizes: ["28", "30", "32", "34", "36"], colors: ["#455b76", "#26394e", "#8c9291"], colorNames: ["Washed blue", "Dark blue", "Grey"], image: "photo-1542272604-787c3835535d", tag: "" },
+      { name: "Weekend Denim Jorts", category: "Shorts", price: 12500, oldPrice: null, sizes: ["28", "30", "32", "34", "36"], colors: ["#455b76", "#26394e", "#8c9291"], colorNames: ["Washed blue", "Dark blue", "Grey"], image: "photo-1591195853828-11db59a44f6b", tag: "" },
+      { name: "Cotton Boxer Shorts", category: "Underwear", price: 4500, oldPrice: null, sizes: ["S", "M", "L", "XL", "XXL"], colors: ["#f1efe9", "#343a44", "#354667"], colorNames: ["White", "Black", "Navy"], image: "photo-1618354691373-d851c5c3a990", tag: "" },
+      { name: "Everyday Briefs", category: "Underwear", price: 3500, oldPrice: null, sizes: ["S", "M", "L", "XL", "XXL"], colors: ["#f1efe9", "#343a44", "#354667"], colorNames: ["White", "Black", "Navy"], image: "photo-1618354691373-d851c5c3a990", tag: "" },
+      { name: "Soft Cotton Bra", category: "Bras", price: 8500, oldPrice: null, sizes: ["32A", "32B", "34B", "34C", "36B", "36C", "38C"], colors: ["#e8dfcb", "#343a44", "#dfa8ab"], colorNames: ["Nude", "Black", "Pink"], image: "photo-1571513722275-4b41940f54b8", tag: "" },
+      { name: "Everyday Bralette", category: "Bras", price: 7000, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#e8dfcb", "#343a44", "#dfa8ab"], colorNames: ["Nude", "Black", "Pink"], image: "photo-1571513722275-4b41940f54b8", tag: "" },
+      { name: "Classic Face Cap", category: "Caps", price: 6500, oldPrice: null, sizes: ["One size"], colors: ["#343a44", "#354667", "#536d4b"], colorNames: ["Black", "Navy", "Green"], image: "photo-1588850561407-ed78c282e89b", tag: "" },
+      { name: "Soft Knit Headwarmer", category: "Headwarmers", price: 5500, oldPrice: null, sizes: ["One size"], colors: ["#343a44", "#c5b9a2", "#a7443c"], colorNames: ["Black", "Stone", "Red"], image: "photo-1576871337622-98d48d1cf531", tag: "" },
+      { name: "Everyday Crossbody Bag", category: "Bags", price: 16500, oldPrice: null, sizes: ["One size"], colors: ["#755744", "#343a44", "#c5b9a2"], colorNames: ["Brown", "Black", "Tan"], image: "photo-1548036328-c9fa89d128fa", tag: "" },
+      { name: "Roomy Everyday Tote", category: "Bags", price: 11000, oldPrice: null, sizes: ["One size"], colors: ["#c5b9a2", "#343a44", "#536d4b"], colorNames: ["Natural", "Black", "Green"], image: "photo-1590874103328-eac38a683ce7", tag: "" },
+      { name: "Silver Layering Chain", category: "Chains", price: 5500, oldPrice: null, sizes: ["45 cm", "50 cm", "55 cm"], colors: ["#c7c7c7", "#d0ad60", "#343a44"], colorNames: ["Silver", "Gold tone", "Black"], image: "photo-1611591437281-460bfbe1220a", tag: "" },
+      { name: "Gold-Tone Pendant Chain", category: "Chains", price: 7500, oldPrice: null, sizes: ["45 cm", "50 cm", "55 cm"], colors: ["#d0ad60", "#c7c7c7", "#343a44"], colorNames: ["Gold tone", "Silver", "Black"], image: "photo-1611591437281-460bfbe1220a", tag: "" },
+      { name: "Classic Stone Belt", category: "Belts", price: 8500, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#755744", "#343a44"], colorNames: ["Brown", "Black"], image: "photo-1624222247344-550fb8b995a0", tag: "" },
+      { name: "Fancy Buckle Belt", category: "Belts", price: 9500, oldPrice: null, sizes: ["S", "M", "L", "XL"], colors: ["#755744", "#343a44", "#d0ad60"], colorNames: ["Brown", "Black", "Gold tone"], image: "photo-1624222247344-550fb8b995a0", tag: "" },
+      { name: "Kids' Ankara Occasion Set", category: "Kidswear", audience: "kids", price: 14000, oldPrice: null, sizes: ["2-3 years", "3-4 years", "5-6 years", "7-8 years", "9-10 years", "11-12 years"], colors: ["#e7a63b", "#265a56", "#b74536"], colorNames: ["Gold mix", "Green mix", "Red mix"], image: "photo-1519238263530-99bdd11df2ea", tag: "Kids" },
+      { name: "Kids' Everyday T-Shirt", category: "Kidswear", audience: "kids", price: 5000, oldPrice: null, sizes: ["2-3 years", "3-4 years", "5-6 years", "7-8 years", "9-10 years", "11-12 years"], colors: ["#f1efe9", "#536d4b", "#354667"], colorNames: ["White", "Green", "Navy"], image: "photo-1503919005314-30d93d07d823", tag: "Kids" },
+      { name: "Kids' Trend Graphic T-Shirt", category: "Kidswear", audience: "kids", price: 6500, oldPrice: null, sizes: ["2-3 years", "3-4 years", "5-6 years", "7-8 years", "9-10 years", "11-12 years"], colors: ["#f1efe9", "#536d4b", "#354667"], colorNames: ["White", "Green", "Navy"], image: "photo-1503919005314-30d93d07d823", tag: "New season", searchTerms: "latest trending current design kids children youth" },
+      { name: "Kids' Cargo Jogger Set", category: "Kidswear", audience: "kids", price: 12000, oldPrice: null, sizes: ["2-3 years", "3-4 years", "5-6 years", "7-8 years", "9-10 years", "11-12 years"], colors: ["#888462", "#343a44", "#354667"], colorNames: ["Olive", "Black", "Navy"], image: "photo-1503454537195-1dcabb73ffb9", tag: "New season", searchTerms: "latest trending current cargo trousers pants joggers boys girls children" },
+      { name: "Kids' Denim Jacket", category: "Kidswear", audience: "kids", price: 13500, oldPrice: null, sizes: ["2-3 years", "3-4 years", "5-6 years", "7-8 years", "9-10 years", "11-12 years"], colors: ["#455b76", "#26394e", "#8c9291"], colorNames: ["Washed blue", "Dark blue", "Grey"], image: "photo-1519238263530-99bdd11df2ea", tag: "New season", searchTerms: "latest trending current denim jeans outerwear kids children" },
+      { name: "Kids' Cozy Hoodie and Jogger Set", category: "Kidswear", audience: "kids", price: 14500, oldPrice: null, sizes: ["2-3 years", "3-4 years", "5-6 years", "7-8 years", "9-10 years", "11-12 years"], colors: ["#f1efe9", "#343a44", "#536d4b"], colorNames: ["Cream", "Black", "Green"], image: "photo-1503454537195-1dcabb73ffb9", tag: "New season", searchTerms: "latest trending current tracksuit sweatshirt children boys girls" },
+      { name: "Kids' Ankara Co-Ord Set", category: "Kidswear", audience: "kids", price: 12500, oldPrice: null, sizes: ["2-3 years", "3-4 years", "5-6 years", "7-8 years", "9-10 years", "11-12 years"], colors: ["#e7a63b", "#265a56", "#b74536"], colorNames: ["Gold print", "Green print", "Red print"], image: "photo-1519238263530-99bdd11df2ea", tag: "New season", searchTerms: "latest trending current african ankara outfit children" },
+      { name: "Kids' School & Play Sneakers", category: "Shoes", audience: "kids", price: 12000, oldPrice: null, sizes: ["EU 20", "EU 21", "EU 22", "EU 23", "EU 24", "EU 25", "EU 26", "EU 27", "EU 28", "EU 29", "EU 30", "EU 31", "EU 32", "EU 33", "EU 34", "EU 35"], colors: ["#343a44", "#f1efe9", "#354667"], colorNames: ["Black", "White", "Navy"], image: "photo-1525966222134-fcfa99b8ae77", tag: "Kids" },
+      { name: "Ankara Print Fabric", category: "Fabrics", price: 18000, oldPrice: null, sizes: ["5 yards", "6 yards", "10 yards"], colors: ["#e7a63b", "#265a56", "#b74536"], colorNames: ["Gold print", "Green print", "Red print"], image: "photo-1617627143750-d86bc21e42bb", tag: "For sewing", optionLabel: "Fabric length" },
+      { name: "Kampala Fabric", category: "Fabrics", price: 16000, oldPrice: null, sizes: ["5 yards", "6 yards", "10 yards"], colors: ["#b96143", "#334f54", "#d0a543"], colorNames: ["Rust print", "Teal print", "Ochre print"], image: "photo-1503342217505-b0a15ec3261c", tag: "For sewing", optionLabel: "Fabric length" },
+      { name: "Aso-Oke Traditional Fabric", category: "Fabrics", price: 35000, oldPrice: null, sizes: ["5 yards", "6 yards", "10 yards"], colors: ["#d0ad60", "#f1efe9", "#354667"], colorNames: ["Gold", "Cream", "Blue"], image: "photo-1617627143750-d86bc21e42bb", tag: "For sewing", optionLabel: "Fabric length" },
+      { name: "Lace & George Wrapper Fabric", category: "Fabrics", price: 28000, oldPrice: null, sizes: ["5 yards", "6 yards", "10 yards"], colors: ["#f1efe9", "#d0ad60", "#a7443c"], colorNames: ["White", "Gold", "Red"], image: "photo-1490481651871-ab68de25d43d", tag: "For sewing", optionLabel: "Fabric length" }
+    );
+
+    const seedProducts = products.slice();
+    seedProducts.forEach((product, index) => { product.id = index; });
+    const styles = ["Everyday", "Classic", "Relaxed", "Modern", "Signature", "Tailored", "Essential", "City", "Weekend", "Premium", "Easy-fit", "Contemporary", "Soft-touch", "Heritage", "Urban", "Fresh", "Minimal", "Statement", "Smart", "Lightweight", "Structured", "Versatile", "Lola Edit", "New Season", "Timeless", "Elevated", "Off-duty", "Refined", "Comfort Fit", "Studio", "Day-to-night", "Hand-finished", "Limited Edit", "The Essential", "Sport", "Active", "Street", "Classic Fit", "Everyday Wear", "Go-to", "Signature Fit", "Heritage Style", "Weekend Ready", "Soft Knit", "Essential Fit", "Relaxed Fit", "City Ready", "Seasonal", "The Daily", "Modern Classic", "Sport Luxe", "Easy Weekend", "Smart Casual", "Light & Easy", "New Favourite", "Layering", "All-Day", "Off-Duty Classic", "Contemporary Fit", "Lola Classic", "Go-Anywhere", "Fresh Pick", "Modern Essential", "Daily Edit", "Easy Street", "Made to Move", "The Weekend", "Simple Classic", "City Edit", "Everyday Style", "New Classic", "Comfort First"];
+    const categoryMaterials = {
+      "Shirts": ["Cotton", "Linen", "Oxford cotton", "Ankara", "Kampala"],
+      "T-Shirts": ["Cotton", "Jersey", "Organic cotton", "Heavyweight cotton", "Soft knit"],
+      "Tops": ["Ribbed knit", "Cotton", "Linen", "Jersey", "Soft knit"],
+      "Crop Tops": ["Cotton", "Ribbed knit", "Jersey", "Linen", "Soft knit"],
+      "Skincare": ["Face cream", "Cleanser", "Body lotion", "Serum", "Daily care"],
+      "Perfumes": ["Floral", "Fresh", "Woody", "Citrus", "Everyday"],
+      "Earrings": ["Gold tone", "Silver tone", "Pearl", "Hoop", "Stud"],
+      "Jewellery": ["Gold tone", "Silver tone", "Beaded", "Stainless steel", "Everyday"],
+      "Wristwatches": ["Leather strap", "Metal strap", "Everyday", "Classic", "Modern"],
+      "Lip Gloss": ["Clear", "Rose", "Nude", "Berry", "Shimmer"],
+      "Kidswear": ["Cotton", "Ankara", "Kampala", "Jersey", "Soft knit"],
+      "Fabrics": ["Ankara wax print", "Kampala", "Aso-Oke", "Lace", "George wrapper"],
+      "Dresses": ["Cotton", "Linen", "Ankara", "Kampala", "Jersey"],
+      "Skirts": ["Cotton", "Linen", "Denim", "Ankara", "Jersey"],
+      "Jackets": ["Cotton twill", "Denim", "Canvas", "Lightweight nylon", "Linen blend"],
+      "Hoodies": ["Fleece", "Cotton", "French terry", "Jersey", "Soft knit"],
+      "Shorts": ["Cotton twill", "Linen", "Denim", "Jersey", "Chino twill"],
+      "Activewear": ["Stretch jersey", "Cotton blend", "Sport mesh", "Soft knit", "Performance fabric"],
+      "Blazers": ["Wool blend", "Linen blend", "Cotton blend", "Textured weave", "Tropical wool"],
+      "Accessories": ["Cotton", "Canvas", "Leather-look", "Woven fabric", "Everyday"],
+      "Underwear": ["Cotton", "Stretch cotton", "Microfiber", "Soft jersey", "Ribbed knit"],
+      "Bras": ["Cotton", "Stretch cotton", "Microfiber", "Soft jersey", "Lace trim"],
+      "Caps": ["Cotton twill", "Canvas", "Denim", "Twill", "Soft corduroy"],
+      "Headwarmers": ["Ribbed knit", "Soft knit", "Wool blend", "Cotton", "Fleece"],
+      "Bags": ["Canvas", "Woven fabric", "Leather-look", "Cotton", "Denim"],
+      "Chains": ["Stainless steel", "Silver tone", "Gold tone", "Beaded", "Everyday"],
+      "Belts": ["Leather-look", "Canvas", "Woven fabric", "Stone detail", "Everyday"],
+      "Trousers": ["Cotton twill", "Linen blend", "Wool blend", "Stretch cotton", "Chino twill"],
+      "Traditional": ["Ankara", "Kampala", "Adire", "Aso-Oke", "Wax print"],
+      "Suits": ["Wool blend", "Linen blend", "Tropical wool", "Cotton blend", "Textured weave"],
+      "Jeans": ["Denim", "Washed denim", "Stretch denim", "Dark denim", "Cotton denim"],
+      "Shoes": ["Leather", "Suede", "Canvas", "Mesh", "Everyday", "Formal leather", "Corporate leather"],
+      "Socks": ["Cotton", "Ribbed knit", "Sport mesh", "Soft knit", "Combed cotton"]
+    };
+    const categorySynonyms = {
+      "Shirts": "button up top formal casual blouse",
+      "T-Shirts": "tee tshirt t shirt crewneck casual top",
+      "Tops": "top blouse tank camisole",
+      "Crop Tops": "crop top crop-top cropped tee tank short top",
+      "Skincare": "skincare skin care face cream creams moisturizer moisturiser cleanser serum lotion sunscreen beauty",
+      "Perfumes": "perfume perfumes fragrance fragrances scent scents cologne body spray",
+      "Earrings": "earring earrings ear studs hoops jewellery jewelry accessories",
+      "Jewellery": "jewellery jewelry jewelries accessories necklace chain bracelet",
+      "Wristwatches": "watch watches wristwatch wristwatches timepiece band",
+      "Lip Gloss": "lipgloss lip gloss lipglosses lipstick makeup beauty gloss",
+      "Kidswear": "kids kid children boys girls toddler child clothing clothes outfits wear",
+      "Fabrics": "fabric fabrics material sewing tailor tailoring traditional ankara kampala aso oke lace george wrapper",
+      "Dresses": "dress gown maxi midi mini occasion wear",
+      "Skirts": "skirt skirts mini miniskirt midi maxi pleated",
+      "Jackets": "jacket coat outerwear denim layer",
+      "Hoodies": "hoodie sweatshirt sweater pullover",
+      "Shorts": "shorts bermuda casual bottoms",
+      "Activewear": "leggings sportswear gym workout yoga active",
+      "Blazers": "blazer jacket suit formal",
+      "Accessories": "bag handbag hat cap bucket fashion",
+      "Underwear": "underwear underpants pant pants boxers boxer briefs trunks knickers",
+      "Bras": "bra bras bralette lingerie underwear",
+      "Caps": "cap facecap face caps hats baseball snapback",
+      "Headwarmers": "headwarmer head warmer beanie knit hat winter",
+      "Bags": "bag bags handbag tote crossbody backpack purse",
+      "Chains": "chain chains necklace jewellery jewelry pendant accessory",
+      "Belts": "belt belts fancy buckle stone rhinestone statement waist",
+      "Trousers": "pants cargo chinos suit trousers slacks bottoms",
+      "Traditional": "african print native ankara kampala adire aso oke",
+      "Suits": "blazer formal jacket occasion suit trousers",
+      "Jeans": "denim pants trousers bottoms",
+      "Shoes": "shoe shoes footwear",
+      "Socks": "socks sock ankle crew sports striped cotton footwear"
+    };
+    const categories = ["All", "Clothing", "Kidswear", "Shirts", "T-Shirts", "Tops", "Crop Tops", "Dresses", "Skirts", "Mini Skirts", "Trousers", "Traditional", "Fabrics", "Suits", "Blazers", "Jeans", "Jackets", "Hoodies", "Shorts", "Activewear", "Shoes", "Socks", "Underwear", "Bras", "Bags", "Caps", "Headwarmers", "Chains", "Earrings", "Jewellery", "Wristwatches", "Skincare", "Perfumes", "Lip Gloss", "Belts", "Accessories"];
+    const clothingCategories = new Set(["Kidswear", "Shirts", "T-Shirts", "Tops", "Crop Tops", "Dresses", "Skirts", "Trousers", "Traditional", "Fabrics", "Suits", "Blazers", "Jeans", "Jackets", "Hoodies", "Shorts", "Activewear"]);
+    const brandPreferences = ["Local Nigerian designers", "Nike", "Jordan", "Adidas", "Puma", "New Balance", "Converse", "Vans", "Reebok", "Levi's", "Zara", "H&M", "Uniqlo", "Tommy Hilfiger", "Ralph Lauren", "Gucci", "Louis Vuitton", "Dior", "Chanel", "Prada", "Fendi", "ASOS"];
+    const colourPalette = [
+      { name: "White", hex: "#f7f5ef" }, { name: "Black", hex: "#292b2a" },
+      { name: "Navy", hex: "#304360" }, { name: "Blue", hex: "#527ca1" },
+      { name: "Sky blue", hex: "#a9c8dc" }, { name: "Red", hex: "#a7443c" },
+      { name: "Pink", hex: "#dfa8ab" }, { name: "Purple", hex: "#826c9d" },
+      { name: "Green", hex: "#54704e" }, { name: "Olive", hex: "#888462" },
+      { name: "Yellow", hex: "#e7c84e" }, { name: "Orange", hex: "#d9864d" },
+      { name: "Brown", hex: "#755744" }, { name: "Cream", hex: "#e8dfcb" },
+      { name: "Grey", hex: "#989b98" }, { name: "Multicolour", hex: "linear-gradient(135deg,#d85050 0 25%,#efc34d 25% 50%,#4a9463 50% 75%,#5174bd 75%)" }
+    ];
+    const imagePools = {
+      "Shirts": ["photo-1598033129183-c4f50c736f10", "photo-1602810318383-e386cc2a3ccf", "photo-1596755094514-f87e34085b2c", "photo-1620012253295-c15a3e5a697d"],
+      "T-Shirts": ["photo-1521572163474-6864f9cf17ab", "photo-1503342217505-b0a15ec3261c", "photo-1583743814966-8936f37f4678", "photo-1576566588028-4147f3842f27"],
+      "Tops": ["photo-1551163943-3f6a855d1153", "photo-1483985988355-763728e1935b", "photo-1485230895905-ec40ba36b9bc", "photo-1529139574466-a303027c1d8b"],
+      "Crop Tops": ["photo-1551163943-3f6a855d1153", "photo-1485230895905-ec40ba36b9bc", "photo-1529139574466-a303027c1d8b", "photo-1503342217505-b0a15ec3261c"],
+      "Skincare": ["photo-1608248543803-ba4f8c70ae0b", "photo-1556229010-6c3f2c9ca5f8", "photo-1601049541289-9b1b7bbbfe19", "photo-1570172619644-dfd03ed5d881", "photo-1571781926291-c477ebfd024b"],
+      "Perfumes": ["photo-1594035910387-fea47794261f", "photo-1541643600914-78b084683601"],
+      "Earrings": ["photo-1535632066927-ab7c9ab60908", "photo-1611652022419-a9419f74343d", "photo-1611591437281-460bfbe1220a"],
+      "Jewellery": ["photo-1611591437281-460bfbe1220a", "photo-1611652022419-a9419f74343d", "photo-1535632066927-ab7c9ab60908"],
+      "Wristwatches": ["photo-1524592094714-0f0654e20314", "photo-1523275335684-37898b6baf30"],
+      "Lip Gloss": ["photo-1586495777744-4413f21062fa", "photo-1571781926291-c477ebfd024b"],
+      "Kidswear": ["photo-1519238263530-99bdd11df2ea", "photo-1503919005314-30d93d07d823", "photo-1503454537195-1dcabb73ffb9"],
+      "Fabrics": ["photo-1617627143750-d86bc21e42bb", "photo-1503342217505-b0a15ec3261c", "photo-1490481651871-ab68de25d43d"],
+      "Dresses": ["photo-1531123897727-8f129e1688ce", "photo-1490481651871-ab68de25d43d", "photo-1525507119028-ed4c629a60a3", "photo-1485230895905-ec40ba36b9bc"],
+      "Skirts": ["photo-1490481651871-ab68de25d43d", "photo-1483985988355-763728e1935b", "photo-1525507119028-ed4c629a60a3", "photo-1531123897727-8f129e1688ce", "photo-1509631179647-0177331693ae", "photo-1515886657613-9f3515b0c78f", "photo-1529139574466-a303027c1d8b", "photo-1485230895905-ec40ba36b9bc"],
+      "Jackets": ["photo-1529139574466-a303027c1d8b", "photo-1551028719-00167b16eac5", "photo-1548126032-079a0fb0099d"],
+      "Hoodies": ["photo-1556821840-3a63f95609a7", "photo-1578681994506-b8f463449011", "photo-1556821840-3a63f95609a7"],
+      "Shorts": ["photo-1591195853828-11db59a44f6b", "photo-1503342217505-b0a15ec3261c", "photo-1515886657613-9f3515b0c78f"],
+      "Activewear": ["photo-1515886657613-9f3515b0c78f", "photo-1539109136881-3be0616acf4b", "photo-1529139574466-a303027c1d8b"],
+      "Blazers": ["photo-1591047139829-d91aecb6caea", "photo-1593030761757-71fae45fa0e7", "photo-1594938298603-c8148c4dae35"],
+      "Accessories": ["photo-1548036328-c9fa89d128fa", "photo-1521369909029-2afed882baee", "photo-1584917865442-de89df76afd3"],
+      "Bags": ["photo-1548036328-c9fa89d128fa", "photo-1590874103328-eac38a683ce7", "photo-1584917865442-de89df76afd3"],
+      "Underwear": ["photo-1618354691373-d851c5c3a990", "photo-1582966772680-860e372bb558"],
+      "Bras": ["photo-1571513722275-4b41940f54b8", "photo-1582966772680-860e372bb558"],
+      "Caps": ["photo-1588850561407-ed78c282e89b", "photo-1521369909029-2afed882baee", "photo-1515886657613-9f3515b0c78f"],
+      "Headwarmers": ["photo-1576871337622-98d48d1cf531", "photo-1578662996442-48f60103fc96"],
+      "Chains": ["photo-1611591437281-460bfbe1220a", "photo-1611652022419-a9419f74343d", "photo-1535632066927-ab7c9ab60908"],
+      "Belts": ["photo-1624222247344-550fb8b995a0", "photo-1585856331901-495e5c4d3222"],
+      "Traditional": ["photo-1617627143750-d86bc21e42bb", "photo-1531123897727-8f129e1688ce", "photo-1509631179647-0177331693ae", "photo-1490481651871-ab68de25d43d"],
+      "Shoes": ["photo-1542291026-7eec264c27ff", "photo-1600185365483-26d7a4cc7519", "photo-1552346154-21d32810aba3", "photo-1525966222134-fcfa99b8ae77", "photo-1460353581641-37baddab0fa2", "photo-1495555961986-6d4c1ecb7be3", "photo-1531310197839-ccf54634509e"],
+      "Socks": ["photo-1586350977771-b3b0abd50c82", "photo-1582966772680-860e372bb558", "photo-1584464491033-06628f3a6b7b"]
+    };
+    const categoryPriceBases = { "Shirts": 11000, "T-Shirts": 7000, "Tops": 9000, "Crop Tops": 9000, "Skincare": 7000, "Perfumes": 15000, "Earrings": 4500, "Jewellery": 9000, "Wristwatches": 18000, "Lip Gloss": 3500, "Dresses": 16000, "Skirts": 11000, "Jackets": 22000, "Hoodies": 14000, "Shorts": 9000, "Activewear": 12000, "Blazers": 30000, "Trousers": 17000, "Traditional": 25000, "Fabrics": 18000, "Kidswear": 8000, "Suits": 45000, "Jeans": 17000, "Shoes": 23000, "Socks": 2500, "Accessories": 12000, "Bags": 13000, "Underwear": 4000, "Bras": 8000, "Caps": 6000, "Headwarmers": 5000, "Chains": 6000, "Belts": 8500 };
+    const grid = document.getElementById("product-grid");
+    const categoryBar = document.getElementById("categories");
+    const searchInput = document.getElementById("search");
+    const sortSelect = document.getElementById("sort");
+    const brandFilter = document.getElementById("brand-filter");
+    const emptyState = document.getElementById("empty-state");
+    const resultsCount = document.getElementById("results-count");
+    const loadMoreButton = document.getElementById("load-more");
+    const pageSize = 24;
+    const additionalKidswearStyleCount = 100;
+    let visibleCount = pageSize;
+    let searchResults = [];
+    let activeCategory = "All";
+
+    function naira(amount) {
+      return "₦" + amount.toLocaleString("en-NG");
+    }
+
+    function createSampleCatalogue() {
+      const paletteColors = colourPalette.map(colour => colour.hex);
+      const paletteNames = colourPalette.map(colour => colour.name);
+      const adultShoeSizes = Array.from({ length: 12 }, (_, index) => `EU ${index + 36}`);
+      seedProducts.forEach((product, index) => {
+        product.price = product.audience === "kids" ? categoryPriceBases.Kidswear : categoryPriceBases[product.category];
+        if (product.category === "Shoes" && product.audience !== "kids") {
+          product.sizes = adultShoeSizes;
+        }
+        if (product.fixedColour) {
+          const colourIndex = colourPalette.findIndex(colour => colour.name === product.fixedColour);
+          product.colorNames = [product.fixedColour];
+          product.colors = [paletteColors[colourIndex]];
+        } else {
+          product.colorNames = paletteNames;
+          product.colors = paletteColors;
+        }
+      });
+
+      const targetCount = 50000;
+      const generatedCount = targetCount - seedProducts.length;
+      for (let index = 0; index < generatedCount; index += 1) {
+        const product = seedProducts[index % seedProducts.length];
+        const variant = Math.floor(index / seedProducts.length);
+        const brands = brandPreferences;
+        const materials = categoryMaterials[product.category];
+        const brandPreference = brands[variant % brands.length];
+        const style = styles[Math.floor(variant / brands.length) % styles.length];
+        const material = materials[Math.floor(variant / (brands.length * styles.length)) % materials.length];
+        const variation = (variant + index) % 6;
+        const priceBase = product.audience === "kids" ? categoryPriceBases.Kidswear : categoryPriceBases[product.category];
+        const price = Math.round(priceBase * (0.88 + variation * 0.055) / 500) * 500;
+        const photoOptions = imagePools[product.category] || [product.image];
+        products.push({
+          ...product,
+          id: products.length,
+          name: `${style} ${material} ${product.name} — Style ${String(index + 1).padStart(5, "0")}`,
+          price,
+          oldPrice: null,
+          tag: "",
+          image: photoOptions[(variant + index) % photoOptions.length],
+          brandPreference,
+          searchTerms: `${categorySynonyms[product.category] || ""} ${product.searchTerms || ""} ${brandPreference} ${material}`
+        });
+      }
+
+      const shoeTemplates = seedProducts.filter(product => product.category === "Shoes" && product.audience !== "kids");
+      const shoeDesignCount = 10000;
+      for (let index = 0; index < shoeDesignCount; index += 1) {
+        const template = shoeTemplates[index % shoeTemplates.length];
+        const variant = Math.floor(index / shoeTemplates.length);
+        const material = categoryMaterials.Shoes[variant % categoryMaterials.Shoes.length];
+        const style = styles[Math.floor(variant / categoryMaterials.Shoes.length) % styles.length];
+        const brandPreference = brandPreferences[variant % brandPreferences.length];
+        const price = Math.round((categoryPriceBases.Shoes + (variant % 9) * 1500) / 500) * 500;
+        products.push({
+          ...template,
+          id: products.length,
+          name: `${style} ${material} ${template.name} — Design ${String(index + 1).padStart(5, "0")}`,
+          price,
+          oldPrice: null,
+          tag: "",
+          image: imagePools.Shoes[index % imagePools.Shoes.length],
+          brandPreference,
+          searchTerms: `${categorySynonyms.Shoes} ${brandPreference} ${material}`
+        });
+      }
+
+      const skincareTemplates = seedProducts.filter(product => product.category === "Skincare");
+      const skincareDesignCount = 18000;
+      for (let index = 0; index < skincareDesignCount; index += 1) {
+        const template = skincareTemplates[index % skincareTemplates.length];
+        const variant = Math.floor(index / skincareTemplates.length);
+        const material = categoryMaterials.Skincare[variant % categoryMaterials.Skincare.length];
+        const style = styles[Math.floor(variant / categoryMaterials.Skincare.length) % styles.length];
+        const price = Math.round((categoryPriceBases.Skincare + (variant % 11) * 500) / 500) * 500;
+        products.push({
+          ...template,
+          id: products.length,
+          name: `${style} ${material} ${template.name} — Sample ${String(index + 1).padStart(5, "0")}`,
+          price,
+          oldPrice: null,
+          tag: "",
+          brandPreference: "",
+          image: imagePools.Skincare[index % imagePools.Skincare.length],
+          searchTerms: `${categorySynonyms.Skincare} ${material}`
+        });
+      }
+
+      const kidswearTemplates = seedProducts.filter(product => product.category === "Kidswear");
+      const kidswearMaterials = categoryMaterials.Kidswear;
+      for (let index = 0; index < additionalKidswearStyleCount; index += 1) {
+        const template = kidswearTemplates[index % kidswearTemplates.length];
+        const style = styles[index % styles.length];
+        const material = kidswearMaterials[Math.floor(index / styles.length) % kidswearMaterials.length];
+        const brandPreference = brandPreferences[index % brandPreferences.length];
+        const price = Math.round(categoryPriceBases.Kidswear * (0.88 + (index % 6) * 0.055) / 500) * 500;
+        products.push({
+          ...template,
+          id: products.length,
+          name: `${style} ${material} ${template.name} — Kids Style ${String(index + 1).padStart(3, "0")}`,
+          price,
+          oldPrice: null,
+          tag: "Kids sample",
+          image: imagePools.Kidswear[index % imagePools.Kidswear.length],
+          brandPreference,
+          colorNames: paletteNames,
+          colors: paletteColors,
+          searchTerms: `${categorySynonyms.Kidswear} ${template.searchTerms || ""} ${brandPreference} ${material} latest kids clothing`
+        });
+      }
+
+      return generatedCount + shoeDesignCount + skincareDesignCount + additionalKidswearStyleCount;
+    }
+
+    function renderCategories() {
+      categoryBar.innerHTML = categories.map(category =>
+        `<button class="category${category === activeCategory ? " active" : ""}" type="button" aria-pressed="${category === activeCategory}" data-category="${category}">${category}</button>`
+      ).join("");
+    }
+
+    function productCard(product, index) {
+      const sizes = product.sizes.map((size, sizeIndex) =>
+        `<option value="${size}"${sizeIndex === 0 ? " selected" : ""}>${size}</option>`
+      ).join("");
+      const swatches = product.colors.map((color, colorIndex) =>
+        `<button class="swatch${colorIndex === 0 ? " selected" : ""}" type="button" title="${product.colorNames[colorIndex]}" aria-label="${product.colorNames[colorIndex]}" aria-pressed="${colorIndex === 0}" data-color="${product.colorNames[colorIndex]}" style="background:${color}"></button>`
+      ).join("");
+      const optionLabel = product.optionLabel || (product.category === "Shoes" ? "EU shoe size" : "Size");
+      const oldPrice = product.oldPrice ? `<span class="old-price">${naira(product.oldPrice)}</span>` : "";
+      const badge = product.tag ? `<span class="tag">${product.tag}</span>` : "";
+      const photo = `https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=700&q=80`;
+      return `<article class="product-card" data-product-id="${product.id}" style="animation-delay:${Math.min(index, 9) * 35}ms">
+        <div class="product-image-wrap">
+          <img class="product-image" src="${photo}" alt="Illustrative ${product.category.toLowerCase()} fashion image; exact item and brand are unverified" loading="lazy">
+          ${badge}
+          <button class="quick-order" type="button" data-order="${product.name}">Quick order ↗</button>
+        </div>
+        <div class="product-info">
+          <div class="product-category">${product.category}</div>
+          <h3 class="product-name">${product.name}</h3>
+          <div class="product-brand">${product.brandPreference ? `Brand request: ${product.brandPreference}` : "Choose a brand preference below"}</div>
+          <div class="price-row"><div class="price">${naira(product.price)}${oldPrice}</div>          <span class="stock">Stock unverified</span></div>
+          <div class="product-options">
+            <label><span hidden>${optionLabel} for ${product.name}</span><select class="size-select" aria-label="${optionLabel} for ${product.name}">${sizes}</select></label>
+            <div class="swatches" aria-label="Available colours">${swatches}</div>
+          </div>
+          <button class="order-button" type="button" data-order="${product.name}">Verify stock &amp; design on WhatsApp ↗</button>
+        </div>
+      </article>`;
+    }
+
+    function renderProducts() {
+      const query = searchInput.value.trim().toLowerCase();
+      searchResults = products.filter(product => {
+        const categoryMatch = activeCategory === "All" ||
+          (activeCategory === "Clothing" ? product.category !== "Shoes" :
+          activeCategory === "Shoes" ? product.category === "Shoes" :
+          activeCategory === "Mini Skirts" ? product.category === "Skirts" && product.name.toLowerCase().includes("mini skirt") :
+          product.category === activeCategory);
+        const brandMatch = brandFilter.value === "All" || product.brandPreference === brandFilter.value;
+        const searchable = `${product.name} ${product.category} ${product.colorNames.join(" ")} ${product.brandPreference || ""} ${product.searchTerms || ""}`.toLowerCase();
+        const queryMatch = !query || query.split(/\s+/).every(term => searchable.includes(term));
+        return categoryMatch && brandMatch && queryMatch;
+      });
+      if (sortSelect.value === "low") searchResults.sort((a, b) => a.price - b.price);
+      if (sortSelect.value === "high") searchResults.sort((a, b) => b.price - a.price);
+      const hasMatches = searchResults.length > 0;
+      const displayProducts = hasMatches ? searchResults :
+        seedProducts.filter(product => clothingCategories.has(product.category)).slice(0, pageSize);
+      const shown = displayProducts.slice(0, visibleCount);
+      grid.innerHTML = shown.map(productCard).join("");
+      resultsCount.textContent = hasMatches
+        ? `Showing ${shown.length.toLocaleString("en-NG")} of ${searchResults.length.toLocaleString("en-NG")} sample items`
+        : `No exact matches; showing ${shown.length.toLocaleString("en-NG")} sample clothing styles`;
+      loadMoreButton.hidden = !hasMatches || shown.length >= searchResults.length;
+      document.querySelector(".load-more-wrap").hidden = loadMoreButton.hidden;
+      emptyState.style.display = hasMatches ? "none" : "block";
+    }
+
+    function orderProduct(name, button) {
+      const card = button.closest(".product-card");
+      const product = products[Number(card.dataset.productId)];
+      const size = card.querySelector(".size-select").value;
+      const color = card.querySelector(".swatch.selected").dataset.color;
+      const brandMessage = product.brandPreference ? ` Please confirm whether ${product.brandPreference} is genuinely available and authentic.` : "";
+      const optionLabel = product.optionLabel || (product.category === "Shoes" ? "EU shoe size" : "size");
+      const sizeMessage = product.name.includes("Matching Couple")
+        ? " Please confirm the available sizes and how to provide both pair sizes."
+        : product.optionLabel === "Fabric length"
+          ? ` I need ${size} of fabric.`
+          : ` My ${optionLabel.toLowerCase()} is ${size}.`;
+      const message = `Hi Lola Clothing! I'm interested in this sample: ${product.name} (example price ${naira(product.price)}).${sizeMessage} Colour: ${color}.${brandMessage} Please verify live stock for this size and colour, confirm whether this design is unique or a sample style, and provide the final price and delivery details.`;
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    }
+
+    categoryBar.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      visibleCount = pageSize;
+      renderCategories();
+      renderProducts();
+    });
+    document.querySelectorAll("[data-nav-category]").forEach(link => {
+      link.addEventListener("click", () => {
+        activeCategory = link.dataset.navCategory;
+        visibleCount = pageSize;
+        renderCategories();
+        renderProducts();
+      });
+    });
+    grid.addEventListener("click", event => {
+      const swatch = event.target.closest("[data-color]");
+      if (swatch) {
+        const swatches = swatch.closest(".swatches");
+        swatches.querySelectorAll(".swatch").forEach(option => {
+          const selected = option === swatch;
+          option.classList.toggle("selected", selected);
+          option.setAttribute("aria-pressed", String(selected));
+        });
+        return;
+      }
+      const button = event.target.closest("[data-order]");
+      if (button) orderProduct(button.dataset.order, button);
+    });
+    searchInput.addEventListener("input", renderProducts);
+    sortSelect.addEventListener("change", renderProducts);
+    brandFilter.addEventListener("change", () => {
+      visibleCount = pageSize;
+      renderProducts();
+    });
+    document.getElementById("clear-filters").addEventListener("click", () => {
+      searchInput.value = "";
+      activeCategory = "All";
+      brandFilter.value = "All";
+      sortSelect.value = "featured";
+      visibleCount = pageSize;
+      renderCategories();
+      renderProducts();
+    });
+    loadMoreButton.addEventListener("click", () => {
+      visibleCount += pageSize;
+      renderProducts();
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const generatedCount = createSampleCatalogue();
+    brandFilter.innerHTML += brandPreferences.map(brand => `<option value="${brand}">${brand}</option>`).join("");
+    document.querySelector(".catalogue-note").innerHTML = `<strong>Sample catalogue:</strong> Browse ${(generatedCount + seedProducts.length + additionalKidswearStyleCount).toLocaleString("en-NG")} generated style combinations, including ${additionalKidswearStyleCount} added kidswear sample styles, 18,000 skincare sample ideas and 10,000 shoe ideas. Styles offer up to 16 selectable colours and 22 brand preferences; entries have unique sample names, but photos and examples may repeat. This page is not connected to live inventory, so stock, design uniqueness, prices and beauty-product details must be confirmed with Lola before ordering. Brand names are customer requests only, not verified stock or authenticity.`;
+    renderCategories();
+    renderProducts();
+  </script>
+</body>
+</html>

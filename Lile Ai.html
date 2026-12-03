@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="lile-api-base-url" content="">
+  <title>Lile AI — Learn to code, your way</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0d;
+      --panel: #101115;
+      --panel-2: #15161b;
+      --line: rgba(255,255,255,.085);
+      --muted: #898992;
+      --text: #f4f3f0;
+      --lime: #d6ff72;
+      --purple: #a894ff;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-width: 320px; }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--lime); outline-offset: 3px;
+    }
+    .grain {
+      pointer-events: none; position: fixed; inset: 0; z-index: 20; opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+    .topbar {
+      height: 76px; padding: 0 7.3%; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); position: relative; z-index: 3;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 720; letter-spacing: -.7px; }
+    .brand-mark {
+      width: 32px; height: 32px; display: grid; place-items: center; color: #141609;
+      background: var(--lime); border-radius: 10px; font-size: 19px; font-weight: 900;
+      box-shadow: 0 0 25px rgba(214,255,114,.18);
+    }
+    .nav-links { display: flex; align-items: center; gap: 35px; color: #aaa9b0; font-size: 13px; }
+    .nav-links a:hover { color: white; }
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+    .button {
+      cursor: pointer; border: 1px solid var(--line); background: transparent; padding: 10px 16px;
+      border-radius: 9px; font-size: 12px; font-weight: 650; transition: .2s ease;
+    }
+    .button:hover { border-color: rgba(255,255,255,.3); transform: translateY(-1px); }
+    .button-primary { background: var(--lime); color: #11130c; border-color: var(--lime); }
+    .button-primary:hover { background: #e2ff9f; border-color: #e2ff9f; }
+    .admin-login-short { display: none; }
+    .hero {
+      min-height: 602px; padding: 66px 9% 67px; display: grid; grid-template-columns: 1.03fr .97fr;
+      align-items: center; gap: 26px; overflow: hidden; position: relative;
+    }
+    .hero:before {
+      content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%;
+      right: -2%; top: -8%; background: radial-gradient(circle, rgba(125,94,255,.13), transparent 68%);
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 590px; }
+    .eyebrow {
+      display: inline-flex; gap: 9px; align-items: center; color: var(--lime); font-size: 11px;
+      font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 20px; height: 1px; background: var(--lime); }
+    h1 { font-size: clamp(48px, 6.5vw, 82px); line-height: .99; letter-spacing: -5.3px; margin: 22px 0 23px; font-weight: 620; }
+    h1 span { color: var(--lime); }
+    .hero-copy > p { max-width: 440px; line-height: 1.8; color: #9c9ba3; font-size: 15px; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 12px; align-items: center; }
+    .hero-actions .button { padding: 13px 18px; font-size: 13px; }
+    .hero-note { display: block; margin-top: 15px; font-size: 10px; color: #76767e; }
+    .visual-wrap { display: grid; place-items: center; min-height: 390px; perspective: 900px; }
+    .orb-scene { width: min(390px, 90vw); height: 390px; position: relative; transform-style: preserve-3d; animation: float 6s ease-in-out infinite; }
+    .orb {
+      position: absolute; width: 238px; height: 238px; left: 76px; top: 76px; border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #e8ffad 0%, #a9d94c 19%, #617b2d 40%, #242b1a 65%, #10110e 78%);
+      box-shadow: inset -26px -25px 48px rgba(0,0,0,.75), inset 14px 12px 30px rgba(255,255,255,.22), 0 5px 90px rgba(178,224,79,.16);
+      animation: rotate 20s linear infinite;
+    }
+    .orb:after {
+      content: ""; position: absolute; inset: 19px; border-radius: inherit; opacity: .48;
+      background: repeating-linear-gradient(135deg, transparent 0 11px, rgba(237,255,195,.13) 12px 13px, transparent 14px 23px);
+      mask-image: radial-gradient(circle, #000 12%, transparent 76%);
+    }
+    .orbit {
+      position: absolute; width: 352px; height: 126px; left: 19px; top: 132px; border: 1px solid rgba(202,225,164,.36);
+      border-radius: 50%; transform: rotate(-31deg) rotateX(68deg); transform-style: preserve-3d;
+    }
+    .orbit.orbit-two { width: 330px; height: 108px; left: 30px; top: 137px; transform: rotate(55deg) rotateX(68deg); border-color: rgba(168,148,255,.34); }
+    .orbit.orbit-three { width: 300px; height: 205px; left: 44px; top: 97px; transform: rotate(-62deg) rotateX(72deg); border-color: rgba(255,255,255,.12); }
+    .satellite { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 20px var(--purple); top: 27px; left: 54px; }
+    .orbit-two .satellite { background: var(--lime); box-shadow: 0 0 20px var(--lime); top: 16px; left: 238px; width: 8px; height: 8px; }
+    .orb-label {
+      position: absolute; z-index: 2; padding: 9px 12px; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px; background: rgba(17,18,22,.75); backdrop-filter: blur(12px); color: #d7d6dd;
+      font: 10px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; box-shadow: 0 12px 32px rgba(0,0,0,.25);
+    }
+    .label-one { top: 36px; right: 3px; transform: translateZ(30px); }
+    .label-two { bottom: 55px; left: 2px; transform: translateZ(25px); }
+    .label-three { bottom: 25px; right: 18px; color: var(--lime); transform: translateZ(45px); }
+    @keyframes float { 0%,100% { transform: translateY(0) rotateY(-7deg); } 50% { transform: translateY(-13px) rotateY(7deg); } }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    .section { padding: 78px 9%; }
+    .section-heading { text-align: center; max-width: 650px; margin: 0 auto 38px; }
+    .section-heading .eyebrow { justify-content: center; }
+    h2 { font-size: clamp(31px, 4vw, 46px); letter-spacing: -2px; margin: 15px 0 12px; font-weight: 590; }
+    .section-heading p { color: var(--muted); line-height: 1.75; font-size: 13px; margin: 0; }
+    .features { background: #0c0d10; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1060px; margin: auto; }
+    .feature-card { border: 1px solid var(--line); background: linear-gradient(145deg, #121318, #0d0e11); border-radius: 13px; padding: 24px; min-height: 185px; }
+    .feature-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 10px; background: rgba(214,255,114,.09); color: var(--lime); font-size: 17px; }
+    .feature-card h3 { font-size: 15px; margin: 19px 0 8px; }
+    .feature-card p { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 0; }
+    .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; max-width: 1020px; margin: auto; }
+    .demo-copy h2 { line-height: 1.1; }
+    .demo-copy p { color: var(--muted); line-height: 1.8; font-size: 13px; }
+    .demo-copy .button { margin-top: 10px; }
+    .chat-preview { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: #111216; box-shadow: 0 24px 70px rgba(0,0,0,.3); }
+    .chat-head { display: flex; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--line); color: #aaa9b0; font-size: 11px; }
+    .chat-message { padding: 17px 18px; font-size: 12px; line-height: 1.7; color: #c4c3cb; }
+    .chat-message.user { margin: 16px 16px 0 auto; padding: 9px 12px; width: fit-content; max-width: 78%; background: #202127; border-radius: 9px; }
+    .chat-message.ai { margin: 8px 16px 15px; }
+    .code-card { border: 1px solid var(--line); border-radius: 8px; background: #0b0c0f; margin-top: 10px; padding: 12px; font: 11px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; color: #c7d998; }
+    .pricing { background: #0c0d10; border-top: 1px solid var(--line); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 930px; margin: auto; align-items: stretch; }
+    .price-card { position: relative; border: 1px solid var(--line); border-radius: 13px; padding: 24px; background: #111216; display: flex; flex-direction: column; }
+    .price-card.popular { border-color: rgba(214,255,114,.58); box-shadow: 0 0 34px rgba(214,255,114,.055); }
+    .popular-tag { position: absolute; right: 13px; top: 13px; border: 1px solid rgba(214,255,114,.32); color: var(--lime); padding: 5px 8px; border-radius: 20px; font-size: 9px; }
+    .plan-name { font-size: 14px; font-weight: 650; }
+    .plan-detail { font-size: 11px; color: var(--muted); margin-top: 7px; min-height: 30px; }
+    .price { font-size: 37px; letter-spacing: -2px; margin: 22px 0; font-weight: 620; }
+    .price small { font-size: 11px; letter-spacing: 0; color: var(--muted); font-weight: 400; }
+    .plan-list { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 12px; font-size: 11px; color: #c5c4ca; flex: 1; }
+    .plan-list li:before { content: "✓"; color: var(--lime); margin-right: 9px; }
+    .price-card .button { width: 100%; }
+    .pricing-footnote { text-align: center; color: #74747d; font-size: 10px; margin: 20px auto 0; max-width: 600px; line-height: 1.7; }
+    footer { border-top: 1px solid var(--line); padding: 23px 7.3%; display: flex; align-items: center; justify-content: space-between; color: #797982; font-size: 10px; }
+    .footer-brand { color: #d9d8df; font-size: 13px; font-weight: 650; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.72); backdrop-filter: blur(9px); padding: 20px; place-items: center; }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(420px, 100%); background: #14151a; border: 1px solid rgba(255,255,255,.12); border-radius: 15px; padding: 25px; position: relative; box-shadow: 0 25px 90px rgba(0,0,0,.55); }
+    .modal-close { position: absolute; right: 13px; top: 13px; cursor: pointer; border: 0; background: transparent; color: #9b9ba3; font-size: 20px; }
+    .modal h2 { font-size: 26px; margin: 12px 0 6px; letter-spacing: -1px; }
+    .modal-intro { color: var(--muted); font-size: 12px; line-height: 1.6; margin-bottom: 19px; }
+    .form-label { display: block; color: #c8c7ce; font-size: 11px; margin: 13px 0 6px; }
+    .form-input { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #0e0f12; color: white; padding: 11px 12px; font-size: 12px; }
+    .modal-submit { width: 100%; margin-top: 18px; padding: 12px; }
+    .payment-plan { color: var(--lime); font-size: 13px; font-weight: 650; }
+    .payment-account { margin: 18px 0; padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: #0e0f12; }
+    .payment-account small { color: var(--muted); font-size: 10px; }
+    .payment-account strong { display: block; margin-top: 5px; font-size: 20px; letter-spacing: .5px; }
+    .payment-note { color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .payment-actions { display: grid; gap: 9px; margin-top: 18px; }
+    .trial-badge { border: 1px solid rgba(214,255,114,.25); color: var(--lime); padding: 6px 9px; border-radius: 20px; font-size: 10px; }
+    .admin-list { display: grid; gap: 9px; max-height: 320px; overflow: auto; margin: 15px 0; }
+    .admin-item { border: 1px solid var(--line); border-radius: 8px; padding: 11px; background: #0e0f12; font-size: 11px; line-height: 1.6; }
+    .admin-item strong { color: white; }
+    .admin-actions { display: flex; gap: 7px; margin-top: 8px; }
+    .admin-actions .button { padding: 6px 9px; font-size: 10px; }
+    .admin-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .admin-form .form-input { flex: 1 1 150px; min-width: 0; }
+    .admin-form .button { white-space: nowrap; }
+    .admin-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 15px 0; }
+    .admin-stat { padding: 11px; border: 1px solid var(--line); border-radius: 9px; background: #111216; }
+    .admin-stat strong { display: block; color: var(--lime); font-size: 17px; }
+    .admin-stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .admin-user-search { margin: 10px 0; }
+    .admin-status, .admin-whatsapp-note { color: var(--muted); font-size: 10px; }
+    .admin-whatsapp-note { line-height: 1.5; margin: 7px 0; }
+    .admin-code { display: block; overflow-wrap: anywhere; color: var(--lime); margin-top: 10px; }
+    .form-switch { text-align: center; color: #898992; font-size: 11px; margin: 16px 0 0; }
+    .text-button { cursor: pointer; border: 0; background: transparent; color: var(--lime); padding: 0; font-size: inherit; }
+    .form-error { display: none; color: #ff9a9a; font-size: 11px; margin: 10px 0 0; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 15px); opacity: 0; pointer-events: none; z-index: 60; background: #e6ffad; color: #17190f; padding: 11px 16px; border-radius: 9px; font-size: 12px; font-weight: 600; transition: .25s ease; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .app-screen { display: none; min-height: calc(100vh - 76px); grid-template-columns: 245px 1fr; }
+    .app-sidebar { padding: 19px 14px; border-right: 1px solid var(--line); background: #0c0d10; display: flex; flex-direction: column; }
+    .new-chat { width: 100%; text-align: left; }
+    .side-label { margin: 24px 8px 10px; color: #777780; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    .history-list { display: grid; gap: 4px; }
+    .history-item { padding: 9px 10px; border-radius: 7px; color: #b6b5bc; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+    .history-item:hover { background: #17181d; }
+    .sidebar-bottom { margin-top: auto; }
+    .account-row { display: flex; gap: 9px; align-items: center; border-top: 1px solid var(--line); padding: 15px 7px 4px; }
+    .avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #292a31; color: var(--lime); font-size: 11px; }
+    .account-email { color: #b7b6be; font-size: 10px; overflow: hidden; text-overflow: ellipsis; }
+    .app-main { display: flex; flex-direction: column; min-width: 0; min-height: calc(100vh - 76px); }
+    .app-topline { min-height: 55px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--line); color: #a4a3ab; font-size: 11px; }
+    .app-content { width: min(770px, 100%); padding: 35px 24px 16px; margin: 0 auto; flex: 1; }
+    .welcome { text-align: center; padding: 24px 0 14px; }
+    .welcome .brand-mark { margin: 0 auto 16px; }
+    .welcome h2 { font-size: 33px; margin: 0 0 8px; }
+    .welcome p { color: var(--muted); font-size: 12px; }
+    .prompt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 24px auto; max-width: 610px; }
+    .prompt-chip { cursor: pointer; text-align: left; border: 1px solid var(--line); border-radius: 9px; padding: 12px; background: #111216; color: #c4c3cb; font-size: 11px; line-height: 1.5; }
+    .prompt-chip:hover { border-color: rgba(214,255,114,.45); }
+    .messages { display: grid; gap: 17px; padding-bottom: 20px; }
+    .message { border-radius: 11px; padding: 13px 15px; font-size: 12px; line-height: 1.75; white-space: pre-wrap; }
+    .message.user { margin-left: auto; max-width: 85%; background: #202127; }
+    .message.assistant { color: #d0cfd5; max-width: 100%; padding-left: 0; padding-right: 0; }
+    .message.assistant strong { color: white; }
+    .message.assistant code { font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--lime); }
+    .message.assistant pre { white-space: pre-wrap; overflow-x: auto; background: #0b0c0f; border: 1px solid var(--line); border-radius: 8px; padding: 13px; color: #d8e6b5; font: 11px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .code-block { margin: 12px 0; }
+    .code-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; }
+    .code-actions { display: flex; gap: 7px; }
+    .code-action, .attach-button { border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; background: #1b1c22; color: #e5e4e9; cursor: pointer; font-size: 10px; }
+    .code-action:hover, .attach-button:hover { border-color: rgba(214,255,114,.45); }
+    .execution-output { margin-top: 7px; padding: 9px; border: 1px solid var(--line); border-radius: 7px; background: #0b0c0f; color: #d8e6b5; font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .composer-tools { display: flex; align-items: center; gap: 10px; padding: 2px 4px 8px; }
+    .attachment-hint, .attachment-name { color: #777780; font-size: 9px; }
+    .attachment-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px 8px; }
+    .attachment-item { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; color: #c4c3cb; font-size: 10px; }
+    .attachment-remove { border: 0; padding: 0 2px; background: transparent; color: #aaa9b0; cursor: pointer; }
+    .composer-wrap { position: sticky; bottom: 0; padding: 10px 24px 20px; background: linear-gradient(transparent, var(--bg) 17%); }
+    .composer { width: min(720px, 100%); margin: auto; border: 1px solid rgba(255,255,255,.14); background: #14151a; border-radius: 13px; padding: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.2); }
+    .composer textarea { border: 0; outline: 0; background: transparent; color: white; display: block; width: 100%; min-height: 48px; resize: vertical; max-height: 150px; padding: 5px 5px 9px; font-size: 12px; }
+    .composer textarea:focus { outline: 0; }
+    .composer-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .composer-hint { color: #777780; font-size: 9px; }
+    .send-button { border: 0; cursor: pointer; border-radius: 7px; background: var(--lime); color: #11130c; font-weight: 750; padding: 8px 13px; font-size: 11px; }
+    .app-disclaimer { margin: 8px auto 0; width: min(720px, 100%); text-align: center; color: #66666f; font-size: 9px; }
+
+    @media (max-width: 780px) {
+      .topbar { padding: 0 5%; height: 66px; }
+      .nav-links { gap: 15px; font-size: 11px; }
+      .nav-actions { gap: 6px; }
+      .nav-actions .button { padding: 8px 10px; font-size: 10px; }
+      .admin-stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 50px 7%; grid-template-columns: 1fr; text-align: center; gap: 0; }
+      .hero-copy { margin: auto; }
+      .hero-copy > p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .eyebrow { justify-content: center; }
+      .visual-wrap { min-height: 340px; }
+      .orb-scene { transform: scale(.85); margin: -20px 0; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      .demo { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+      .price-card { min-height: 300px; }
+      .app-screen { grid-template-columns: 190px 1fr; }
+    }
+    @media (max-width: 520px) {
+      .nav-links { display: none; }
+      .nav-actions { gap: 4px; }
+      .nav-actions .button { padding: 7px 8px; font-size: 9px; }
+      .admin-login-label { display: none; }
+      .admin-login-short { display: inline; }
+      .brand { font-size: 17px; }
+      .hero { min-height: 0; padding: 64px 6% 34px; }
+      h1 { letter-spacing: -3.4px; }
+      .visual-wrap { min-height: 300px; }
+      .orb-scene { transform: scale(.72); }
+      .section { padding: 60px 6%; }
+      .feature-grid { grid-template-columns: 1fr; }
+      footer { padding: 20px 6%; }
+      .app-screen { grid-template-columns: 1fr; }
+      .app-sidebar { display: none; }
+      .app-content { padding: 22px 17px 10px; }
+      .app-topline { padding: 0 16px; }
+      .prompt-grid { grid-template-columns: 1fr; }
+      .composer-wrap { padding: 8px 12px 15px; }
+      .app-screen { min-height: calc(100vh - 66px); }
+      .app-main { min-height: calc(100vh - 66px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandLink" aria-label="Lile AI home"><span class="brand-mark">L</span>Lile AI</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a><a href="#tutor">How it works</a><a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="button" id="adminLoginButton" type="button" aria-label="Admin sign in"><span class="admin-login-label">Admin sign in</span><span class="admin-login-short" aria-hidden="true">Admin</span></button>
+      <button class="button" id="loginButton">Log in</button>
+      <button class="button button-primary" id="signupButton">Start learning</button>
+    </div>
+  </header>
+
+  <main id="landing">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Your personal coding tutor</div>
+        <h1>Code with<br><span>confidence.</span></h1>
+        <p>Meet the coding companion that explains the tricky bits, helps you build real projects, and makes learning feel like yours.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="heroStart">Start learning for free <span aria-hidden="true">↗</span></button>
+          <a class="button" href="#tutor">See how it works</a>
+        </div>
+        <span class="hero-note">No credit card needed · Learn at your own pace</span>
+      </div>
+      <div class="visual-wrap" aria-label="Animated 3D learning orb">
+        <div class="orb-scene">
+          <div class="orbit"><span class="satellite"></span></div>
+          <div class="orbit orbit-two"><span class="satellite"></span></div>
+          <div class="orbit orbit-three"></div>
+          <div class="orb"></div>
+          <div class="orb-label label-one">while (curious) { learn(); }</div>
+          <div class="orb-label label-two">01100010 01110101 01101001 01101100 01100100</div>
+          <div class="orb-label label-three">ideas → reality</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="section-heading">
+        <div class="eyebrow">A better way to learn</div>
+        <h2>Built for your next “aha!”</h2>
+        <p>Less copy-pasting. More understanding. Get the support you need to turn curiosity into real skills.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">⌘</div><h3>Learn by doing</h3><p>Get bite-sized explanations, practical examples, and project ideas you can actually build.</p></article>
+        <article class="feature-card"><div class="feature-icon">✳</div><h3>Make it make sense</h3><p>Ask follow-up questions and get concepts broken down in plain, approachable language.</p></article>
+        <article class="feature-card"><div class="feature-icon">↗</div><h3>Find your next step</h3><p>Explore a learning path that grows with you, from your first line to your next big idea.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="tutor">
+      <div class="demo">
+        <div class="demo-copy">
+          <div class="eyebrow">More than answers</div>
+          <h2>A patient tutor,<br>right in your corner.</h2>
+          <p>Whether you’re learning your first language or untangling a bug, Lile AI helps you understand the why—not just the what. Start a conversation and see where it takes you.</p>
+          <button class="button button-primary" id="demoStart">Try the coding tutor ↗</button>
+        </div>
+        <div class="chat-preview" aria-label="Example coding tutor conversation">
+          <div class="chat-head"><span>✦ &nbsp; Lile AI tutor</span><span>● Ready to help</span></div>
+          <div class="chat-message user">Can you explain a JavaScript array?</div>
+          <div class="chat-message ai">Think of an array like a numbered shelf: it holds several things in order. In JavaScript, the first spot is number <code>0</code>.<div class="code-card">const snacks = ["mango", "toast", "tea"];<br>console.log(snacks[0]); // "mango"</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="section-heading">
+        <div class="eyebrow">Simple plans</div>
+        <h2>Room to grow, at every level.</h2>
+        <p>Start for free, then choose a plan that fits your learning journey.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="plan-name">Pro</div><div class="plan-detail">For your daily coding practice</div>
+          <div class="price" id="pricePro">₦13,623.78<small> / month</small></div>
+          <ul class="plan-list"><li>More tutor conversations</li><li>Personalized learning paths</li><li>Save your learning history</li></ul>
+          <button class="button plan-button" data-plan="Pro">Choose Pro</button>
+        </article>
+        <article class="price-card popular">
+          <span class="popular-tag">MOST POPULAR</span>
+          <div class="plan-name">Premium</div><div class="plan-detail">For building bigger things</div>
+          <div class="price" id="pricePremium">₦20,435.67<small> / month</small></div>
+          <ul class="plan-list"><li>Everything in Pro</li><li>Deeper project guidance</li><li>Expanded practice sessions</li></ul>
+          <button class="button button-primary plan-button" data-plan="Premium">Choose Premium</button>
+        </article>
+        <article class="price-card">
+          <div class="plan-name">Prestige</div><div class="plan-detail">For the all-in learner</div>
+          <div class="price" id="pricePrestige">₦27,247.56<small> / month</small></div>
+          <ul class="plan-list"><li>Everything in Premium</li><li>Advanced learning tools</li><li>Priority tutor access</li></ul>
+          <button class="button plan-button" data-plan="Prestige">Choose Prestige</button>
+        </article>
+      </div>
+      <p class="pricing-footnote">Pay by OPay transfer, then send your proof on WhatsApp. Your subscription starts only after admin verification.</p>
+    </section>
+  </main>
+
+  <section class="app-screen" id="appScreen" aria-label="Lile AI coding tutor">
+    <aside class="app-sidebar">
+      <button class="button new-chat" id="newChat">＋ &nbsp; New chat</button>
+      <button class="button" id="redeemButton" style="width:100%;text-align:left;margin-top:8px">⌁ &nbsp; Redeem activation code</button>
+      <button class="button" id="adminButton" style="width:100%;text-align:left;margin-top:8px;display:none">⚙ &nbsp; Admin console</button>
+      <div class="side-label">Your conversations</div>
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <button class="button" id="signoutButton" style="width:100%;text-align:left">↪ &nbsp; Sign out</button>
+        <div class="account-row"><div class="avatar" id="avatar">L</div><div class="account-email" id="accountEmail">Learner</div></div>
+      </div>
+    </aside>
+    <div class="app-main">
+      <div class="app-topline"><span>✦ &nbsp; Coding tutor</span><span class="trial-badge" id="trialBadge">2 free uses</span><button class="button" id="appSignout">Log out</button></div>
+      <div class="app-content">
+        <div class="welcome" id="welcome">
+          <div class="brand-mark">L</div>
+          <h2>What are we learning?</h2>
+          <p>Ask me anything about code. We’ll figure it out together.</p>
+        </div>
+        <div class="prompt-grid" id="promptGrid">
+          <button class="prompt-chip">Explain HTML and help me make my first page</button>
+          <button class="prompt-chip">Teach me JavaScript variables with an example</button>
+          <button class="prompt-chip">What’s the difference between CSS Grid and Flexbox?</button>
+          <button class="prompt-chip">Give me a beginner-friendly coding project</button>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </div>
+      <div class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="chatInput" placeholder="Ask a coding question..." aria-label="Your coding question" rows="2"></textarea>
+          <div class="composer-tools">
+            <button class="attach-button" id="attachButton" type="button">＋ Attach files</button>
+            <span class="attachment-hint">Up to 3 files or images · 2 MB per image</span>
+            <input id="attachmentInput" type="file" accept=".txt,.md,.py,.js,.mjs,.ts,.jsx,.tsx,.html,.css,.json,.csv,.java,.c,.cpp,.h,.hpp,.go,.rs,.php,.rb,.sh,.sql,.xml,.yaml,.yml,image/jpeg,image/png,image/gif,image/webp" multiple hidden>
+          </div>
+          <div class="attachment-list" id="attachmentList" aria-live="polite"></div>
+          <div class="composer-bottom"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><button class="send-button" type="submit">Send ↗</button></div>
+        </form>
+        <div class="app-disclaimer" id="aiStatus">AI tutor connection is being checked…</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Close dialog">×</button>
+      <div class="brand-mark">L</div>
+      <h2 id="modalTitle">Create your account</h2>
+      <p class="modal-intro" id="modalIntro">Your next coding breakthrough starts here.</p>
+      <form id="authForm">
+        <label class="form-label" for="nameInput" id="nameLabel">Your name</label>
+        <input class="form-input" id="nameInput" autocomplete="name" placeholder="Ada Lovelace">
+        <label class="form-label" for="phoneInput" id="phoneLabel">WhatsApp number (optional)</label>
+        <input class="form-input" id="phoneInput" type="tel" autocomplete="tel" placeholder="Country code + number">
+        <label class="form-label" for="emailInput">Email address</label>
+        <input class="form-input" id="emailInput" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label class="form-label" for="passwordInput">Password</label>
+        <input class="form-input" id="passwordInput" type="password" autocomplete="new-password" placeholder="At least 10 characters" minlength="10" required>
+        <p class="form-error" id="formError"></p>
+        <button class="button button-primary modal-submit" id="authSubmit" type="submit">Create account</button>
+      </form>
+      <div id="verificationPanel" style="display:none">
+        <p class="modal-intro" id="verificationMessage"></p>
+        <form id="verificationForm">
+          <label class="form-label" for="verificationCode">Email verification code</label>
+          <input class="form-input" id="verificationCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+          <p class="form-error" id="verificationError"></p>
+          <button class="button button-primary modal-submit" type="submit">Verify email and create account</button>
+        </form>
+        <p class="form-switch">
+          <button class="text-button" id="resendVerification" type="button">Resend code</button>
+          · <button class="text-button" id="changeSignupEmail" type="button">Use a different email</button>
+        </p>
+      </div>
+      <p class="form-switch" id="authSwitch"><span id="switchCopy">Already learning with us?</span> <button class="text-button" id="switchAuth">Log in</button></p>
+      <p class="form-switch" id="adminAuthLink"><button class="text-button" id="adminAuthSwitch">Administrator sign in</button></p>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="paymentBackdrop" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+    <div class="modal">
+      <button class="modal-close" id="closePayment" aria-label="Close dialog">×</button>
+      <div class="eyebrow">Manual payment</div>
+      <h2 id="paymentTitle">Continue learning</h2>
+      <p class="modal-intro">Selected plan: <span class="payment-plan" id="paymentPlan"></span></p>
+      <div class="payment-account"><small>Send this exact amount in naira to OPay</small><strong id="paymentAmount">—</strong><small>Account/phone: <span id="opayNumber">8066582336</span></small><small>Payment request: <span id="paymentRequestId">—</span></small></div>
+      <p class="payment-note">Transfer first, then open WhatsApp and attach your receipt yourself. Your subscription stays pending until an administrator checks the proof. WhatsApp does not send automatically.</p>
+      <label class="form-label" for="paymentReference">Transfer reference (optional)</label>
+      <input class="form-input" id="paymentReference" maxlength="100" placeholder="Reference from your OPay receipt">
+      <div class="payment-actions">
+        <a class="button button-primary" id="whatsappProof" href="https://wa.me/2348066582336" target="_blank" rel="noopener noreferrer">Send proof on WhatsApp ↗</a>
+        <button class="button" id="markProofSent">I sent proof — submit for review</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="redeemBackdrop" role="dialog" aria-modal="true" aria-labelledby="redeemTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeRedeem" aria-label="Close dialog">×</button>
+      <h2 id="redeemTitle">Redeem activation code</h2>
+      <p class="modal-intro">Enter the one-time code provided by the Lile AI administrator.</p>
+      <form id="redeemForm">
+        <label class="form-label" for="activationCode">Activation code</label>
+        <input class="form-input" id="activationCode" autocomplete="off" required>
+        <p class="form-error" id="redeemError"></p>
+        <button class="button button-primary modal-submit" type="submit">Activate plan</button>
+      </form>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="adminBackdrop" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal" style="width:min(650px,100%)">
+      <button class="modal-close" id="closeAdmin" aria-label="Close dialog">×</button>
+      <h2 id="adminTitle">Admin console</h2>
+      <p class="modal-intro">Review submitted OPay proof before approving a subscription. Generate single-use activation codes to share with users.</p>
+      <div class="admin-stat-grid" id="adminStats" aria-live="polite"></div>
+      <button class="button" id="refreshAdmin">Refresh requests and users</button>
+      <h3 style="font-size:13px;margin:20px 0 8px">Payment requests</h3>
+      <div class="admin-list" id="adminPayments"></div>
+      <h3 style="font-size:13px;margin:20px 0 8px">Users</h3>
+      <input class="form-input admin-user-search" id="adminUserSearch" type="search" placeholder="Search users by name, email, or WhatsApp">
+      <div class="admin-list" id="adminUsers"></div>
+      <p class="admin-whatsapp-note">Codes created from a user's row can open a WhatsApp draft if the account has a saved number. Other codes are shown once for you to copy and send privately.</p>
+      <h3 style="font-size:13px;margin:20px 0 8px">Create activation code</h3>
+      <form class="admin-form" id="codeForm">
+        <input class="form-input" id="codeRecipient" autocomplete="off" placeholder="Username or email" aria-label="Username or email for activation code" required>
+        <select class="form-input" id="codePlan" aria-label="Activation plan">
+          <option>Pro</option><option>Premium</option><option>Prestige</option>
+        </select>
+        <button class="button button-primary" type="submit">Create code</button>
+      </form>
+      <code class="admin-code" id="generatedCode"></code>
+      <p class="payment-note">Codes are shown once. Send them privately; redeemed codes cannot be reused.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      try {
+        localStorage.removeItem("lileUsers");
+        localStorage.removeItem("lileUser");
+      } catch (error) {
+        console.error("Could not clear obsolete local demo credentials:", error);
+      }
+      const apiBaseUrl = document.querySelector('meta[name="lile-api-base-url"]').content.trim().replace(/\/+$/, "");
+      const landing = document.getElementById("landing");
+      const appScreen = document.getElementById("appScreen");
+      const backdrop = document.getElementById("authBackdrop");
+      const authForm = document.getElementById("authForm");
+      const chatForm = document.getElementById("chatForm");
+      const chatInput = document.getElementById("chatInput");
+      const attachmentInput = document.getElementById("attachmentInput");
+      const attachmentList = document.getElementById("attachmentList");
+      const messages = document.getElementById("messages");
+      const welcome = document.getElementById("welcome");
+      const promptGrid = document.getElementById("promptGrid");
+      let authMode = "signup";
+      let activeConversation = [];
+      let conversations = [];
+      let toastTimer;
+      let currentUser = null;
+      let pendingVerificationEmail = null;
+      let appConfig = null;
+      let pendingAttachments = [];
+      let adminUsersCache = [];
+      const allowedImageTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+      const allowedTextExtensions = new Set([
+        "txt", "md", "py", "js", "mjs", "ts", "jsx", "tsx", "html", "css",
+        "json", "csv", "java", "c", "cpp", "h", "hpp", "go", "rs", "php",
+        "rb", "sh", "sql", "xml", "yaml", "yml"
+      ]);
+      let pendingPlan = null;
+      let paymentRequestId = null;
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2800);
+      }
+
+      function openAuth(mode) {
+        authMode = mode;
+        const signup = mode === "signup";
+        const adminLogin = mode === "admin-login";
+        const needsName = signup || adminLogin;
+        pendingVerificationEmail = null;
+        document.getElementById("authForm").style.display = "";
+        document.getElementById("verificationPanel").style.display = "none";
+        document.getElementById("authSwitch").style.display = "block";
+        document.getElementById("adminAuthLink").style.display = "block";
+        document.getElementById("modalTitle").textContent = signup
+          ? "Create your account"
+          : adminLogin ? "Administrator sign in" : "Welcome back";
+        document.getElementById("modalIntro").textContent = signup
+          ? appConfig && !appConfig.email_verification_configured
+            ? "Email signup is not configured yet. Ask the administrator to set up email delivery."
+            : "We'll email you a verification code before creating your account."
+          : adminLogin ? "Use the administrator name, email, and password configured for this service."
+            : "Log in to pick up where you left off.";
+        document.getElementById("nameLabel").textContent = adminLogin ? "Admin name" : "Your name";
+        document.getElementById("nameLabel").style.display = needsName ? "block" : "none";
+        document.getElementById("nameInput").style.display = needsName ? "block" : "none";
+        document.getElementById("nameInput").required = needsName;
+        document.getElementById("nameInput").placeholder = adminLogin ? "Administrator" : "Ada Lovelace";
+        document.getElementById("nameInput").autocomplete = signup ? "name" : "username";
+        document.getElementById("phoneLabel").style.display = signup ? "block" : "none";
+        document.getElementById("phoneInput").style.display = signup ? "block" : "none";
+        document.getElementById("phoneInput").required = false;
+        document.getElementById("passwordInput").autocomplete = signup ? "new-password" : "current-password";
+        document.getElementById("passwordInput").minLength = signup ? 10 : 1;
+        document.getElementById("passwordInput").placeholder = signup ? "At least 10 characters" : "Your password";
+        document.getElementById("authSubmit").textContent = signup
+          ? "Create account"
+          : adminLogin ? "Sign in as admin" : "Log in";
+        document.getElementById("switchCopy").textContent = signup ? "Already learning with us?" : "New to Lile AI?";
+        document.getElementById("switchAuth").textContent = signup ? "Log in" : "Create account";
+        document.getElementById("authSwitch").style.display = adminLogin ? "none" : "block";
+        document.getElementById("adminAuthLink").style.display = adminLogin ? "none" : "block";
+        document.getElementById("formError").style.display = "none";
+        backdrop.classList.add("open");
+        setTimeout(function () { document.getElementById("emailInput").focus(); }, 40);
+      }
+
+      function startTutor() {
+        if (!currentUser) {
+          openAuth("signup");
+          return;
+        }
+        showApp();
+      }
+
+      function showApp() {
+        landing.style.display = "none";
+        appScreen.style.display = "grid";
+        document.getElementById("accountEmail").textContent = currentUser.email || "Learner";
+        document.getElementById("avatar").textContent = (currentUser.name || currentUser.email || "L").charAt(0).toUpperCase();
+        document.getElementById("adminButton").style.display = currentUser.role === "admin" ? "block" : "none";
+        updateTrialBadge();
+        renderHistory();
+        window.scrollTo(0, 0);
+        chatInput.focus();
+        if (currentUser.role === "admin") openAdminConsole();
+      }
+
+      function finishAuthentication(user) {
+        currentUser = user;
+        pendingVerificationEmail = null;
+        conversations = readConversations();
+        backdrop.classList.remove("open");
+        authForm.reset();
+        document.getElementById("verificationForm").reset();
+        document.getElementById("verificationPanel").style.display = "none";
+        authForm.style.display = "";
+        showApp();
+        if (pendingPlan) {
+          const plan = pendingPlan;
+          pendingPlan = null;
+          openPayment(plan);
+        }
+      }
+
+      function showLanding() {
+        appScreen.style.display = "none";
+        landing.style.display = "";
+        backdrop.classList.remove("open");
+        document.getElementById("paymentBackdrop").classList.remove("open");
+        document.getElementById("redeemBackdrop").classList.remove("open");
+        document.getElementById("adminBackdrop").classList.remove("open");
+        window.scrollTo(0, 0);
+      }
+
+      function chatStorageKey() {
+        return "lileChats:" + (currentUser ? currentUser.email : "guest");
+      }
+
+      async function api(path, options) {
+        const netlifyPage = /\.netlify\.(app|com)$/i.test(window.location.hostname);
+        const localFile = window.location.protocol === "file:";
+        if (!apiBaseUrl && (netlifyPage || localFile)) {
+          throw new Error(netlifyPage
+            ? "This Netlify site has no backend URL configured. Deploy server.py separately and set the lile-api-base-url meta tag to the backend's HTTPS origin."
+            : "Opening this HTML file directly cannot reach the backend. Deploy server.py and set the lile-api-base-url meta tag, or open the app through its backend.");
+        }
+        const requestOptions = Object.assign(
+          { credentials: apiBaseUrl ? "include" : "same-origin" },
+          options || {}
+        );
+        requestOptions.headers = Object.assign(
+          { "Content-Type": "application/json" },
+          requestOptions.headers || {}
+        );
+        let response;
+        try {
+          response = await fetch(apiBaseUrl + path, requestOptions);
+        } catch (networkError) {
+          const netlifyPage = /\.netlify\.(app|com)$/i.test(window.location.hostname);
+          const localFile = window.location.protocol === "file:";
+          let message;
+          if (apiBaseUrl) {
+            message = "Cannot reach the Lile AI backend at " + apiBaseUrl +
+              ". Check that it is online over HTTPS and allows this exact site origin in LILE_ALLOWED_ORIGIN.";
+          } else if (netlifyPage || localFile) {
+            message = "This page has no backend URL configured. Netlify only hosts static files; deploy server.py separately, then set the lile-api-base-url meta tag to that backend's HTTPS origin.";
+          } else {
+            message = "Cannot reach the backend at this site origin. Start or deploy server.py; for Netlify, deploy the backend separately and configure lile-api-base-url.";
+          }
+          const apiError = new Error(message);
+          apiError.cause = networkError;
+          throw apiError;
+        }
+        const result = await response.json().catch(function () { return {}; });
+        if (!response.ok) {
+          let message = result.error || "The server could not complete that request.";
+          if (response.status === 404) {
+            message = "The backend API wasn't found at " + (apiBaseUrl || window.location.origin) +
+              ". Check that server.py is deployed and the backend URL is correct.";
+          } else if (result.code === "EMAIL_NOT_CONFIGURED" || result.code === "EMAIL_DELIVERY_FAILED") {
+            message = result.error;
+          } else if (response.status >= 500) {
+            message = "The backend encountered a server error. Check its hosting logs; no account or payment change was confirmed.";
+          }
+          const error = new Error(message);
+          error.status = response.status;
+          error.code = result.code;
+          throw error;
+        }
+        return result;
+      }
+
+      function updatePrices() {
+        if (!appConfig) return;
+        ["Pro", "Premium", "Prestige"].forEach(function (plan) {
+          const id = "price" + plan;
+          document.getElementById(id).innerHTML =
+            "₦" + appConfig.plans[plan].amount + "<small> / month</small>";
+        });
+      }
+
+      function updateTrialBadge() {
+        const subscription = currentUser && currentUser.subscription;
+        const badge = document.getElementById("trialBadge");
+        if (subscription && subscription.status === "active") {
+          badge.textContent = subscription.plan + " active";
+        } else {
+          badge.textContent = (currentUser ? currentUser.trial_uses : 0) + " free uses";
+        }
+      }
+
+      async function openPayment(plan) {
+        if (!currentUser) {
+          pendingPlan = plan;
+          openAuth("signup");
+          return;
+        }
+        try {
+          const request = await api("/api/payments", {
+            method: "POST",
+            body: JSON.stringify({ plan: plan })
+          });
+          paymentRequestId = request.id;
+          document.getElementById("paymentPlan").textContent = plan + " · ₦" + request.amount + " / month";
+          document.getElementById("paymentAmount").textContent = "₦" + request.amount;
+          document.getElementById("opayNumber").textContent = request.opay_number;
+          document.getElementById("paymentRequestId").textContent = request.id;
+          document.getElementById("paymentReference").value = "";
+          const message = "Hi, I paid for the " + plan + " plan (₦" + request.amount +
+            "). My Lile AI payment request is " + request.id +
+            ". I will attach my OPay receipt here.";
+          document.getElementById("whatsappProof").href =
+            "https://wa.me/" + request.whatsapp_number + "?text=" + encodeURIComponent(message);
+          document.getElementById("paymentBackdrop").classList.add("open");
+        } catch (error) {
+          showToast(error.message);
+        }
+      }
+
+      function readConversations() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(chatStorageKey()) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+          console.error("Could not read saved conversations:", error);
+          return [];
+        }
+      }
+
+      function saveConversation() {
+        if (!activeConversation.length) return;
+        const prior = conversations.findIndex(function (item) { return item.id === activeConversation.id; });
+        const savedMessages = activeConversation.map(function (message) {
+          const saved = { role: message.role, text: message.text };
+          if (message.attachmentSummary) saved.attachmentSummary = message.attachmentSummary;
+          return saved;
+        });
+        const record = { id: activeConversation.id, title: activeConversation[0].text.slice(0, 42), messages: savedMessages };
+        if (prior >= 0) conversations[prior] = record;
+        else conversations.unshift(record);
+        conversations = conversations.slice(0, 20);
+        try {
+          localStorage.setItem(chatStorageKey(), JSON.stringify(conversations));
+        } catch (error) {
+          console.error("Could not save conversation:", error);
+          showToast("Couldn't save this chat on your device.");
+        }
+        renderHistory();
+      }
+
+      function renderHistory() {
+        conversations = readConversations();
+        const list = document.getElementById("historyList");
+        list.textContent = "";
+        conversations.forEach(function (conversation) {
+          const button = document.createElement("button");
+          button.className = "history-item";
+          button.textContent = conversation.title || "Coding conversation";
+          button.title = button.textContent;
+          button.addEventListener("click", function () { loadConversation(conversation); });
+          list.appendChild(button);
+        });
+      }
+
+      function addMessage(role, text, html) {
+        const item = document.createElement("div");
+        item.className = "message " + role;
+        if (html) item.innerHTML = html;
+        else item.textContent = text;
+        messages.appendChild(item);
+        return item;
+      }
+
+      function renderAttachmentList() {
+        attachmentList.textContent = "";
+        pendingAttachments.forEach(function (attachment, index) {
+          const item = document.createElement("span");
+          item.className = "attachment-item";
+          const name = document.createElement("span");
+          name.className = "attachment-name";
+          name.textContent = (attachment.kind === "image" ? "Image · " : "File · ") + attachment.name;
+          const remove = document.createElement("button");
+          remove.className = "attachment-remove";
+          remove.type = "button";
+          remove.setAttribute("aria-label", "Remove " + attachment.name);
+          remove.textContent = "×";
+          remove.addEventListener("click", function () {
+            pendingAttachments.splice(index, 1);
+            renderAttachmentList();
+          });
+          item.append(name, remove);
+          attachmentList.appendChild(item);
+        });
+      }
+
+      function readImageAsBase64(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () {
+            const result = String(reader.result || "");
+            const comma = result.indexOf(",");
+            if (comma < 0) reject(new Error("The selected image could not be read."));
+            else resolve(result.slice(comma + 1));
+          };
+          reader.onerror = function () { reject(new Error("The selected image could not be read.")); };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function addAttachments(fileList) {
+        const files = Array.from(fileList);
+        if (pendingAttachments.length + files.length > 3) {
+          showToast("Attach no more than three files or images to one question.");
+          return;
+        }
+        const staged = [];
+        try {
+          for (const file of files) {
+            if (allowedImageTypes.includes(file.type)) {
+              if (!file.size || file.size > 2 * 1024 * 1024) {
+                throw new Error("Each image must be smaller than 2 MB.");
+              }
+              staged.push({
+                kind: "image",
+                name: file.name,
+                media_type: file.type,
+                data: await readImageAsBase64(file)
+              });
+              continue;
+            }
+            const extension = file.name.split(".").pop().toLowerCase();
+            if (!allowedTextExtensions.has(extension)) {
+              throw new Error("Choose an image or a supported text/code file.");
+            }
+            if (!file.size || file.size > 64 * 1024) {
+              throw new Error("Each text or code file must be smaller than 64 KB.");
+            }
+            const text = await file.text();
+            if (!text.trim() || text.length > 20000) {
+              throw new Error("Text/code files must contain 1 to 20000 characters.");
+            }
+            staged.push({ kind: "text", name: file.name, text: text });
+          }
+          pendingAttachments = pendingAttachments.concat(staged);
+          renderAttachmentList();
+        } catch (error) {
+          showToast(error.message);
+        } finally {
+          attachmentInput.value = "";
+        }
+      }
+
+      function renderSavedMessages(conversation) {
+        messages.textContent = "";
+        activeConversation = conversation.messages || [];
+        activeConversation.forEach(function (message) {
+          if (message.role === "user") {
+            const attachmentNote = message.attachmentSummary && message.attachmentSummary.length
+              ? "\nAttached: " + message.attachmentSummary.join(", ")
+              : "";
+            addMessage("user", message.text + attachmentNote);
+          }
+          else if (message.role === "assistant") {
+            const text = message.text || (message.html
+              ? new DOMParser().parseFromString(message.html, "text/html").body.textContent
+              : "");
+            const assistantMessage = addMessage("assistant", "");
+            renderTutorReply(assistantMessage, text);
+          }
+        });
+        welcome.style.display = activeConversation.length ? "none" : "";
+        promptGrid.style.display = activeConversation.length ? "none" : "";
+        messages.scrollIntoView({ block: "end", behavior: "smooth" });
+      }
+
+      function loadConversation(conversation) {
+        conversation.id = conversation.id || String(Date.now());
+        pendingAttachments = [];
+        renderAttachmentList();
+        renderSavedMessages(conversation);
+      }
+
+      function newChat() {
+        activeConversation = [];
+        pendingAttachments = [];
+        renderAttachmentList();
+        messages.textContent = "";
+        chatInput.value = "";
+        welcome.style.display = "";
+        promptGrid.style.display = "grid";
+        chatInput.focus();
+      }
+
+      function addAdminButton(parent, label, action) {
+        const button = document.createElement("button");
+        button.className = "button";
+        button.type = "button";
+        button.textContent = label;
+        button.addEventListener("click", action);
+        parent.appendChild(button);
+        return button;
+      }
+
+      function renderAdminStats(payments, users) {
+        const stats = document.getElementById("adminStats");
+        const values = [
+          ["Users", users.filter(function (user) { return user.role !== "admin"; }).length],
+          ["Signed in", users.filter(function (user) { return user.signed_in; }).length],
+          ["Active plans", users.filter(function (user) {
+            return user.subscription && user.subscription.status === "active";
+          }).length],
+          ["Pending payments", payments.filter(function (payment) {
+            return payment.status === "pending_review";
+          }).length]
+        ];
+        stats.textContent = "";
+        values.forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "admin-stat";
+          const value = document.createElement("strong");
+          value.textContent = item[1];
+          const label = document.createElement("span");
+          label.textContent = item[0];
+          card.append(value, label);
+          stats.appendChild(card);
+        });
+      }
+
+      function renderAdminUsers() {
+        const usersContainer = document.getElementById("adminUsers");
+        const query = document.getElementById("adminUserSearch").value.trim().toLowerCase();
+        const users = adminUsersCache.filter(function (user) {
+          return [user.name, user.email, user.phone].some(function (value) {
+            return String(value || "").toLowerCase().includes(query);
+          });
+        });
+        usersContainer.textContent = "";
+        if (!users.length) {
+          usersContainer.textContent = query ? "No users match that search." : "No users yet.";
+          return;
+        }
+        users.forEach(function (user) {
+          const card = document.createElement("div");
+          card.className = "admin-item";
+          const summary = document.createElement("div");
+          const planText = user.subscription
+            ? user.subscription.plan + " (" + user.subscription.status + ")"
+            : "no subscription";
+          const created = new Date(user.created_at * 1000).toLocaleDateString();
+          summary.textContent = user.name + " · " + user.email +
+            (user.phone ? " · WhatsApp " + user.phone : " · no WhatsApp number") +
+            " · " + planText + " · " + user.trial_uses + " free uses · joined " + created;
+          card.appendChild(summary);
+          const status = document.createElement("div");
+          status.className = "admin-status";
+          status.textContent = user.role === "admin"
+            ? "Administrator"
+            : user.signed_in ? "Signed in · active session" : "Signed out";
+          card.appendChild(status);
+          if (user.role !== "admin") {
+            const actions = document.createElement("div");
+            actions.className = "admin-actions";
+            const select = document.createElement("select");
+            select.className = "form-input";
+            select.setAttribute("aria-label", "Plan for " + user.name);
+            ["Pro", "Premium", "Prestige"].forEach(function (plan) {
+              const option = document.createElement("option");
+              option.value = plan;
+              option.textContent = plan;
+              select.appendChild(option);
+            });
+            actions.appendChild(select);
+            addAdminButton(actions, "Activate 30 days", async function () {
+              try {
+                await api("/api/admin/users/" + user.id + "/activate", {
+                  method: "POST",
+                  body: JSON.stringify({ plan: select.value })
+                });
+                showToast("Plan activated for " + user.email + ".");
+                loadAdmin();
+              } catch (error) {
+                showToast(error.message);
+              }
+            }).classList.add("button-primary");
+            const phoneInput = document.createElement("input");
+            phoneInput.className = "form-input";
+            phoneInput.type = "tel";
+            phoneInput.value = user.phone || "";
+            phoneInput.placeholder = "WhatsApp with country code (optional)";
+            phoneInput.setAttribute("aria-label", "WhatsApp number for " + user.name);
+            actions.appendChild(phoneInput);
+            const createCodeButton = addAdminButton(actions, "Create code", async function () {
+              createCodeButton.disabled = true;
+              try {
+                const result = await api("/api/admin/codes", {
+                  method: "POST",
+                  body: JSON.stringify({ plan: select.value, user_id: user.id })
+                });
+                const codeDisplay = document.createElement("code");
+                codeDisplay.className = "admin-code";
+                codeDisplay.textContent = result.code + " · for " + user.name;
+                card.appendChild(codeDisplay);
+                const phone = phoneInput.value.replace(/\D/g, "");
+                if (/^\d{8,15}$/.test(phone)) {
+                  const message = "Hi " + user.name + ", your Lile AI " + result.plan +
+                  " activation code is " + result.code +
+                  ". Redeem it after signing in. It expires in 30 days.";
+                  const whatsapp = document.createElement("a");
+                  whatsapp.className = "button button-primary";
+                  whatsapp.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+                  whatsapp.target = "_blank";
+                  whatsapp.rel = "noopener noreferrer";
+                  whatsapp.textContent = "Open WhatsApp to send code";
+                  card.appendChild(whatsapp);
+                  showToast("Code created for " + user.name + ". Review the WhatsApp draft and press Send there.");
+                } else {
+                  showToast("Code created for " + user.name + ". Copy it and send it privately.");
+                }
+              } catch (error) {
+                createCodeButton.disabled = false;
+                showToast(error.message);
+              }
+            });
+            card.appendChild(actions);
+          }
+          usersContainer.appendChild(card);
+        });
+      }
+
+      async function loadAdmin() {
+        const paymentsContainer = document.getElementById("adminPayments");
+        const usersContainer = document.getElementById("adminUsers");
+        paymentsContainer.textContent = "Loading payment requests…";
+        usersContainer.textContent = "Loading users…";
+        try {
+          const results = await Promise.all([
+            api("/api/admin/payments"),
+            api("/api/admin/users")
+          ]);
+          renderAdminStats(results[0].payments, results[1].users);
+          paymentsContainer.textContent = "";
+          if (!results[0].payments.length) {
+            paymentsContainer.textContent = "No payment requests yet.";
+          }
+          results[0].payments.forEach(function (payment) {
+            const card = document.createElement("div");
+            card.className = "admin-item";
+            const summary = document.createElement("div");
+            summary.textContent = payment.name + " · " + payment.email + " · " +
+              payment.plan + " · ₦" + payment.amount + " · " + payment.status +
+              (payment.reference ? " · Ref: " + payment.reference : "") +
+              " · Request " + payment.id;
+            card.appendChild(summary);
+            if (payment.status === "pending_review") {
+              const actions = document.createElement("div");
+              actions.className = "admin-actions";
+              addAdminButton(actions, "Approve & activate", function () {
+                reviewPayment(payment.id, "approve");
+              }).classList.add("button-primary");
+              addAdminButton(actions, "Reject", function () {
+                reviewPayment(payment.id, "reject");
+              });
+              card.appendChild(actions);
+            }
+            paymentsContainer.appendChild(card);
+          });
+          adminUsersCache = results[1].users;
+          renderAdminUsers();
+        } catch (error) {
+          paymentsContainer.textContent = error.message;
+          usersContainer.textContent = "";
+        }
+      }
+
+      function openAdminConsole() {
+        if (!currentUser || currentUser.role !== "admin") return;
+        document.getElementById("adminTitle").textContent = "Admin console · " + currentUser.name;
+        document.getElementById("adminBackdrop").classList.add("open");
+        loadAdmin();
+      }
+
+      async function reviewPayment(paymentId, decision) {
+        try {
+          await api("/api/admin/payments/" + encodeURIComponent(paymentId) + "/" + decision, {
+            method: "POST",
+            body: JSON.stringify({})
+          });
+          showToast(decision === "approve" ? "Payment approved; subscription activated." : "Payment request rejected.");
+          loadAdmin();
+        } catch (error) {
+          showToast(error.message);
+        }
+      }
+
+      function escapeHtml(text) {
+        return text.replace(/[&<>"']/g, function (char) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+        });
+      }
+
+      function downloadCode(block, index) {
+        const extensionByLanguage = {
+          bash: "sh", c: "c", cpp: "cpp", css: "css", go: "go", html: "html",
+          java: "java", javascript: "js", js: "js", json: "json", php: "php",
+          python: "py", py: "py", ruby: "rb", rust: "rs", sql: "sql",
+          typescript: "ts", ts: "ts", xml: "xml", yaml: "yml"
+        };
+        const language = block.language.toLowerCase();
+        const extension = extensionByLanguage[language] || "txt";
+        const blob = new Blob([block.code], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "lile-ai-code-" + (index + 1) + "." + extension;
+        link.click();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function runJavaScriptSandbox(code, output, runButton) {
+        let finished = false;
+        const frame = document.createElement("iframe");
+        frame.setAttribute("sandbox", "allow-scripts");
+        frame.title = "Isolated JavaScript code runner";
+        frame.hidden = true;
+        const safeCode = code.replace(/<\/script/gi, "<\\/script");
+        const runnerPrefix = `<!doctype html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<script>
+ (async function() {
+  const stringify = value => {
+    if (typeof value === "string") return value;
+    try { return JSON.stringify(value) ?? String(value); } catch { return String(value); }
+  };
+  const send = (type, text) => parent.postMessage({ lileRunner: true, type, text: String(text).slice(0, 1000) }, "*");
+  console.log = (...values) => send("output", values.map(stringify).join(" "));
+  console.error = (...values) => send("output", "Error: " + values.map(stringify).join(" "));
+  async function runUserCode() {
+`;
+        const runnerSuffix = `
+  }
+  try {
+    const result = await runUserCode();
+    if (result !== undefined) send("output", stringify(result));
+    send("done", "");
+  } catch (error) {
+    send("error", error && error.message ? error.message : String(error));
+  }
+ })();
+<\/script>`;
+        frame.srcdoc = runnerPrefix + safeCode + runnerSuffix;
+        let outputSize = 0;
+        const finish = function (message) {
+          if (finished) return;
+          finished = true;
+          window.removeEventListener("message", onMessage);
+          window.clearTimeout(timeout);
+          if (message) appendOutput(message);
+          runButton.disabled = false;
+          frame.remove();
+        };
+        const appendOutput = function (text) {
+          if (outputSize >= 5000) return;
+          const line = String(text).slice(0, 1000);
+          output.textContent += (output.textContent ? "\n" : "") + line;
+          outputSize += line.length;
+        };
+        const onMessage = function (event) {
+          if (event.source !== frame.contentWindow || !event.data || event.data.lileRunner !== true) return;
+          if (event.data.type === "output") appendOutput(event.data.text);
+          else if (event.data.type === "error") finish("Execution error: " + event.data.text);
+          else if (event.data.type === "done") finish("Execution finished.");
+        };
+        window.addEventListener("message", onMessage);
+        const timeout = window.setTimeout(function () {
+          finish("Stopped after the 2-second execution limit.");
+        }, 2000);
+        runButton.disabled = true;
+        output.textContent = "Running in an isolated browser sandbox…";
+        output.textContent = "";
+        document.body.appendChild(frame);
+      }
+
+      function formatTutorReply(text) {
+        const codeBlocks = [];
+        let safe = text.replace(/```([a-zA-Z0-9_+#.-]*)\s*\n([\s\S]*?)```/g, function (_, language, code) {
+          const token = "LILECODEBLOCK" + codeBlocks.length + "TOKEN";
+          codeBlocks.push({ language: language, code: code.replace(/\n$/, "") });
+          return token;
+        });
+        safe = escapeHtml(safe)
+          .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/\n/g, "<br>");
+        codeBlocks.forEach(function (block, index) {
+          const language = escapeHtml(block.language || "code");
+          const canRun = ["js", "javascript"].includes(block.language.toLowerCase());
+          const actions =
+            '<div class="code-actions">' +
+              (canRun ? '<button class="code-action run-code" type="button" data-code-index="' + index + '">Run JS</button>' : "") +
+              '<button class="code-action download-code" type="button" data-code-index="' + index + '">Download</button>' +
+            "</div>";
+          const markup =
+            '<div class="code-block"><div class="code-toolbar"><span>' + language + "</span>" + actions + "</div>" +
+            '<pre><code>' + escapeHtml(block.code) + "</code></pre>" +
+            (canRun ? '<div class="execution-output" hidden></div>' : "") +
+            "</div>";
+          safe = safe.replace("LILECODEBLOCK" + index + "TOKEN", markup);
+        });
+        return { html: safe, codeBlocks: codeBlocks };
+      }
+
+      function renderTutorReply(element, text) {
+        const formatted = formatTutorReply(text);
+        element.innerHTML = formatted.html;
+        element.querySelectorAll(".download-code").forEach(function (button) {
+          const index = Number(button.dataset.codeIndex);
+          button.addEventListener("click", function () {
+            downloadCode(formatted.codeBlocks[index], index);
+          });
+        });
+        element.querySelectorAll(".run-code").forEach(function (button) {
+          const index = Number(button.dataset.codeIndex);
+          button.addEventListener("click", function () {
+            const output = button.closest(".code-block").querySelector(".execution-output");
+            output.hidden = false;
+            runJavaScriptSandbox(formatted.codeBlocks[index].code, output, button);
+          });
+        });
+      }
+
+      function buildChatPayload() {
+        const recent = activeConversation.slice(-20);
+        const payload = new Array(recent.length);
+        let remainingImages = 3;
+        let remainingFiles = 3;
+        for (let index = recent.length - 1; index >= 0; index -= 1) {
+          const message = recent[index];
+          const images = message.images || [];
+          const files = message.files || [];
+          const keptImages = images.slice(Math.max(0, images.length - remainingImages));
+          const keptFiles = files.slice(Math.max(0, files.length - remainingFiles));
+          remainingImages = Math.max(0, remainingImages - keptImages.length);
+          remainingFiles = Math.max(0, remainingFiles - keptFiles.length);
+          const item = { role: message.role, text: message.text };
+          if (keptImages.length) item.images = keptImages;
+          if (keptFiles.length) item.files = keptFiles;
+          payload[index] = item;
+        }
+        return payload;
+      }
+
+      async function sendMessage(text) {
+        const attachments = pendingAttachments.slice();
+        const question = text.trim() || (attachments.length
+          ? "Please review the attached material and explain the important findings."
+          : "");
+        if (!question || !currentUser) return;
+        if (!activeConversation.id) activeConversation.id = String(Date.now());
+        welcome.style.display = "none";
+        promptGrid.style.display = "none";
+        const userMessage = {
+          role: "user",
+          text: question,
+          attachmentSummary: attachments.map(function (attachment) { return attachment.name; }),
+          files: attachments.filter(function (attachment) { return attachment.kind === "text"; })
+            .map(function (attachment) { return { name: attachment.name, text: attachment.text }; }),
+          images: attachments.filter(function (attachment) { return attachment.kind === "image"; })
+            .map(function (attachment) {
+              return { media_type: attachment.media_type, data: attachment.data };
+            })
+        };
+        const attachmentNote = userMessage.attachmentSummary.length
+          ? "\nAttached: " + userMessage.attachmentSummary.join(", ")
+          : "";
+        const userBubble = addMessage("user", question + attachmentNote);
+        activeConversation.push(userMessage);
+        chatInput.value = "";
+        const sendButton = chatForm.querySelector(".send-button");
+        sendButton.disabled = true;
+        chatInput.disabled = true;
+        const typing = addMessage("assistant", "Thinking through your question…");
+        try {
+          const result = await api("/api/chat", {
+            method: "POST",
+            body: JSON.stringify({ messages: buildChatPayload() })
+          });
+          currentUser.trial_uses = result.trial_uses;
+          if (result.subscription) currentUser.subscription = result.subscription;
+          updateTrialBadge();
+          renderTutorReply(typing, result.reply);
+          activeConversation.push({ role: "assistant", text: result.reply });
+          pendingAttachments = [];
+          renderAttachmentList();
+          saveConversation();
+        } catch (error) {
+          userBubble.remove();
+          typing.remove();
+          activeConversation.pop();
+          chatInput.value = question;
+          if (error.status === 402) {
+            openPayment("Pro");
+          }
+          addMessage("assistant", error.message);
+          showToast(error.message);
+        } finally {
+          sendButton.disabled = false;
+          chatInput.disabled = false;
+          chatInput.focus();
+        }
+        messages.scrollIntoView({ block: "end", behavior: "smooth" });
+      }
+
+      document.getElementById("signupButton").addEventListener("click", function () { openAuth("signup"); });
+      document.getElementById("loginButton").addEventListener("click", function () { openAuth("login"); });
+      document.getElementById("adminLoginButton").addEventListener("click", function () { openAuth("admin-login"); });
+      document.getElementById("heroStart").addEventListener("click", startTutor);
+      document.getElementById("demoStart").addEventListener("click", startTutor);
+      document.getElementById("brandLink").addEventListener("click", function (event) {
+        event.preventDefault();
+        showLanding();
+      });
+      document.getElementById("closeModal").addEventListener("click", function () { backdrop.classList.remove("open"); });
+      document.getElementById("closePayment").addEventListener("click", function () { document.getElementById("paymentBackdrop").classList.remove("open"); });
+      document.getElementById("paymentBackdrop").addEventListener("click", function (event) {
+        if (event.target === document.getElementById("paymentBackdrop")) document.getElementById("paymentBackdrop").classList.remove("open");
+      });
+      backdrop.addEventListener("click", function (event) {
+        if (event.target === backdrop) backdrop.classList.remove("open");
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") backdrop.classList.remove("open");
+      });
+      document.getElementById("switchAuth").addEventListener("click", function () {
+        openAuth(authMode === "signup" ? "login" : "signup");
+      });
+      document.getElementById("adminAuthSwitch").addEventListener("click", function () {
+        openAuth("admin-login");
+      });
+      authForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const email = document.getElementById("emailInput").value.trim().toLowerCase();
+        const password = document.getElementById("passwordInput").value;
+        const error = document.getElementById("formError");
+        const signup = authMode === "signup";
+        const adminLogin = authMode === "admin-login";
+        const endpoint = signup ? "/api/signup" : adminLogin ? "/api/admin/login" : "/api/login";
+        const payload = { email: email, password: password };
+        if (signup || adminLogin) payload.name = document.getElementById("nameInput").value.trim();
+        if (signup) payload.phone = document.getElementById("phoneInput").value.trim();
+        try {
+          const result = await api(endpoint, {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          if (signup) {
+            pendingVerificationEmail = result.email || email;
+            document.getElementById("verificationMessage").textContent =
+              "We sent a six-digit code to " + pendingVerificationEmail +
+              ". Enter it within 10 minutes to finish creating your account.";
+            document.getElementById("verificationError").style.display = "none";
+            authForm.style.display = "none";
+            document.getElementById("authSwitch").style.display = "none";
+            document.getElementById("adminAuthLink").style.display = "none";
+            document.getElementById("verificationPanel").style.display = "block";
+            document.getElementById("verificationCode").focus();
+            return;
+          }
+          finishAuthentication(result.user);
+        } catch (authError) {
+          error.textContent = authError.message;
+          error.style.display = "block";
+        }
+      });
+      document.getElementById("verificationForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const error = document.getElementById("verificationError");
+        try {
+          const result = await api("/api/signup/verify", {
+            method: "POST",
+            body: JSON.stringify({
+              email: pendingVerificationEmail,
+              code: document.getElementById("verificationCode").value.trim()
+            })
+          });
+          finishAuthentication(result.user);
+        } catch (verificationError) {
+          error.textContent = verificationError.message;
+          error.style.display = "block";
+        }
+      });
+      document.getElementById("resendVerification").addEventListener("click", async function () {
+        const error = document.getElementById("verificationError");
+        try {
+          await api("/api/signup/resend", {
+            method: "POST",
+            body: JSON.stringify({ email: pendingVerificationEmail })
+          });
+          error.style.display = "none";
+          document.getElementById("verificationMessage").textContent =
+            "If signup is awaiting verification, a new code was sent to " +
+            pendingVerificationEmail + ".";
+        } catch (resendError) {
+          error.textContent = resendError.message;
+          error.style.display = "block";
+        }
+      });
+      document.getElementById("changeSignupEmail").addEventListener("click", function () {
+        pendingVerificationEmail = null;
+        document.getElementById("verificationForm").reset();
+        document.getElementById("verificationPanel").style.display = "none";
+        authForm.style.display = "";
+        document.getElementById("authSwitch").style.display = "block";
+        document.getElementById("adminAuthLink").style.display = "block";
+      });
+      document.querySelectorAll(".plan-button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          openPayment(button.dataset.plan);
+        });
+      });
+      document.getElementById("markProofSent").addEventListener("click", async function () {
+        if (!paymentRequestId) return;
+        try {
+          await api("/api/payments/" + encodeURIComponent(paymentRequestId) + "/proof", {
+            method: "POST",
+            body: JSON.stringify({ reference: document.getElementById("paymentReference").value })
+          });
+          document.getElementById("paymentBackdrop").classList.remove("open");
+          showToast("Proof submitted. Your subscription is pending admin review.");
+        } catch (error) {
+          showToast(error.message);
+        }
+      });
+      document.getElementById("redeemButton").addEventListener("click", function () {
+        document.getElementById("redeemError").style.display = "none";
+        document.getElementById("redeemBackdrop").classList.add("open");
+      });
+      document.getElementById("closeRedeem").addEventListener("click", function () {
+        document.getElementById("redeemBackdrop").classList.remove("open");
+      });
+      document.getElementById("redeemForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const error = document.getElementById("redeemError");
+        try {
+          await api("/api/codes/redeem", {
+            method: "POST",
+            body: JSON.stringify({ code: document.getElementById("activationCode").value })
+          });
+          const result = await api("/api/me");
+          currentUser = result.user;
+          updateTrialBadge();
+          document.getElementById("redeemBackdrop").classList.remove("open");
+          document.getElementById("redeemForm").reset();
+          showToast("Activation code redeemed. Your plan is active.");
+        } catch (redeemError) {
+          error.textContent = redeemError.message;
+          error.style.display = "block";
+        }
+      });
+      document.getElementById("adminButton").addEventListener("click", openAdminConsole);
+      document.getElementById("closeAdmin").addEventListener("click", function () {
+        document.getElementById("adminBackdrop").classList.remove("open");
+      });
+      document.getElementById("refreshAdmin").addEventListener("click", loadAdmin);
+      document.getElementById("adminUserSearch").addEventListener("input", renderAdminUsers);
+      document.getElementById("codeForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        try {
+          const username = document.getElementById("codeRecipient").value.trim();
+          const result = await api("/api/admin/codes", {
+            method: "POST",
+            body: JSON.stringify({
+              plan: document.getElementById("codePlan").value,
+              username: username
+            })
+          });
+          document.getElementById("generatedCode").textContent =
+            "One-time " + result.plan + " code for " + result.user.name + ": " + result.code;
+          showToast("Activation code created for " + result.user.name + ". Copy it now; it is shown once.");
+        } catch (error) {
+          showToast(error.message);
+        }
+      });
+      document.getElementById("paymentBackdrop").addEventListener("keydown", function (event) {
+        if (event.key === "Escape") document.getElementById("paymentBackdrop").classList.remove("open");
+      });
+      document.querySelectorAll(".prompt-chip").forEach(function (button) {
+        button.addEventListener("click", function () { sendMessage(button.textContent); });
+      });
+      document.getElementById("attachButton").addEventListener("click", function () {
+        attachmentInput.click();
+      });
+      attachmentInput.addEventListener("change", function () {
+        addAttachments(attachmentInput.files);
+      });
+      chatForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        sendMessage(chatInput.value);
+      });
+      chatInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          chatForm.requestSubmit();
+        }
+      });
+      document.getElementById("newChat").addEventListener("click", newChat);
+      async function signOut() {
+        try {
+          await api("/api/logout", { method: "POST", body: JSON.stringify({}) });
+        } catch (error) {
+          console.error("Could not end the server session:", error);
+        }
+        currentUser = null;
+        newChat();
+        showLanding();
+        showToast("You’ve signed out.");
+      }
+      document.getElementById("signoutButton").addEventListener("click", signOut);
+      document.getElementById("appSignout").addEventListener("click", signOut);
+      async function initializeApp() {
+        try {
+          appConfig = await api("/api/config");
+          updatePrices();
+          document.getElementById("aiStatus").textContent = appConfig.ai_configured
+            ? "AI tutor ready · Two free tutor uses per account"
+            : "AI tutor needs setup: add ANTHROPIC_API_KEY to the backend's private environment variables.";
+          const result = await api("/api/me");
+          currentUser = result.user;
+          conversations = readConversations();
+          showApp();
+        } catch (error) {
+          if (error.status === 404) {
+            showToast("Backend API not found. Check the configured backend URL and deployment.");
+          } else if (error.status !== 401) {
+            showToast(error.message || "Can't connect to the backend. Check that it is deployed and that the API URL is correct.");
+          }
+        }
+      }
+      initializeApp();
+    }());
+  </script>
+</body>
+</html>
